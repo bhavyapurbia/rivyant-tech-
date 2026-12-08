@@ -8,6 +8,7 @@ import { getTelHref, getWhatsappCommunityHref } from '../../utils/contactLinks';
 import { SocialAppIcons } from '../../components/common/SocialAppIcons';
 import { ContactFormSection } from '../../components/public/ContactFormSection';
 import { LocationMapCard } from '../../components/public/LocationMapCard';
+import { RevealOnScroll } from '../../components/common/RevealOnScroll';
 import contactHeroBannerImg from '../../assets/contact-hero-banner.jpg';
 
 export const ContactPage: React.FC = () => {
@@ -30,7 +31,7 @@ export const ContactPage: React.FC = () => {
         <img
           src={contactHeroBannerImg}
           alt={`Get in touch with ${settings?.companyName || 'Rivyant'}`}
-          className="h-52 w-full object-cover object-center sm:h-64 lg:h-72"
+          className="h-40 w-full object-cover object-center sm:h-64 lg:h-72"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-slate-900/75 to-slate-950/80" />
         <div className="absolute inset-0 mx-auto flex max-w-7xl flex-col items-center justify-center px-4 text-center sm:px-6 lg:px-8">
@@ -57,16 +58,16 @@ export const ContactPage: React.FC = () => {
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
-            <div className="nx-card flex items-start gap-3.5 p-5">
+      <div className="mx-auto max-w-7xl px-3.5 py-6 sm:px-6 sm:py-12 lg:px-8">
+        <RevealOnScroll className="grid gap-6 sm:gap-10 lg:grid-cols-12">
+          <div className="space-y-3 sm:space-y-4 lg:col-span-5">
+            <div className="nx-card flex items-start gap-3.5 p-4 sm:p-5">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 ring-1 ring-blue-200/70">
                 <Mail className="h-5 w-5" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-500">Email</div>
-                <div className="mt-0.5 text-sm font-semibold text-slate-900">
+                <div className="mt-0.5 break-all text-sm font-semibold text-slate-900">
                   {settings?.contactEmail || 'rivyanttech@gmail.com'}
                 </div>
               </div>
@@ -118,11 +119,11 @@ export const ContactPage: React.FC = () => {
           <div className="lg:col-span-7">
             <ContactFormSection services={services} defaultService={defaultService} />
           </div>
-        </div>
+        </RevealOnScroll>
 
-        <div className="mt-8 sm:mt-12">
+        <RevealOnScroll delayMs={80} className="mt-8 sm:mt-12">
           <LocationMapCard heightClassName="h-[260px] sm:h-[360px]" />
-        </div>
+        </RevealOnScroll>
       </div>
     </div>
   );

@@ -1,5 +1,7 @@
-import React, { useState } from 'react';
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
+import { ScrollProgressBar } from '../components/common/ScrollProgressBar';
+import { BackToTopButton } from '../components/common/BackToTopButton';
 import {
   ArrowRight,
   Briefcase,
@@ -47,9 +49,18 @@ const MOBILE_MENU_CARDS = [
 ];
 
 export const PublicLayout: React.FC = () => {
+  const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openFooterSection, setOpenFooterSection] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const { settings, services } = useSiteSettings();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const phoneLabel = settings?.contactPhone || '+91 9660277327';
   const emailLabel = settings?.contactEmail || 'rivyanttech@gmail.com';
@@ -71,11 +82,18 @@ export const PublicLayout: React.FC = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-white pb-16 text-slate-900 lg:pb-0">
+      <ScrollProgressBar />
       {/* Main Sticky Navigation Bar */}
-      <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 shadow-[0_2px_12px_-3px_rgba(15,23,42,0.06)] backdrop-blur-md">
+      <header
+        className={`sticky top-0 z-40 w-full overflow-x-hidden border-b transition-all duration-200 backdrop-blur-md ${
+          scrolled
+            ? 'border-slate-200/95 bg-white/98 shadow-[0_8px_28px_-8px_rgba(15,23,42,0.12)]'
+            : 'border-slate-200/80 bg-white/95 shadow-[0_2px_12px_-3px_rgba(15,23,42,0.06)]'
+        }`}
+      >
         <div className="h-1 w-full bg-gradient-to-r from-[#2563EB] via-[#7C3AED] via-50% to-[#10B981]" />
-        <div className="mx-auto flex h-[64px] max-w-7xl items-center justify-between gap-2 px-3 sm:h-[72px] sm:px-6 lg:px-8">
-          <Link to="/" className="shrink-0" onClick={() => setMobileOpen(false)}>
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-3 sm:h-[72px] sm:px-6 lg:px-8">
+          <Link to="/" className="min-w-0 shrink-0" onClick={() => setMobileOpen(false)}>
             <Logo size="sm" />
           </Link>
 
@@ -112,23 +130,24 @@ export const PublicLayout: React.FC = () => {
             </Link>
           </div>
 
-          {/* Mobile Header: Contact Details + Quick Actions + Menu */}
-          <div className="flex min-w-0 items-center gap-1.5 lg:hidden">
+          {/* Mobile Header: Clean Single-Row Quick Actions + Menu */}
+          <div className="flex shrink-0 flex-nowrap items-center gap-1.5 lg:hidden">
             <a
               href={telHref}
-              className="inline-flex items-center gap-1 rounded-full border border-blue-200 bg-blue-50/90 px-2 py-1 text-[11px] font-semibold text-[#2563EB] transition hover:bg-blue-100"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-200 bg-blue-50/90 text-[#2563EB] shadow-soft transition hover:bg-blue-100 sm:h-auto sm:w-auto sm:gap-1.5 sm:rounded-full sm:px-2.5 sm:py-1 sm:text-[11px] sm:font-semibold"
               title={`Call ${phoneLabel}`}
+              aria-label={`Call ${phoneLabel}`}
             >
-              <Phone className="h-3 w-3 shrink-0" />
-              <span className="max-w-[92px] truncate">{phoneLabel}</span>
+              <Phone className="h-3.5 w-3.5 shrink-0" />
+              <span className="hidden whitespace-nowrap sm:inline">{phoneLabel}</span>
             </a>
 
-            <SocialAppIcons size="sm" primaryOnly className="!gap-1.5" />
+            <SocialAppIcons size="sm" primaryOnly nowrap className="!gap-1.5" />
 
             <Link
               to="/contact"
               onClick={() => setMobileOpen(false)}
-              className="nx-btn-primary hidden !rounded-full !px-3 !py-1.5 text-[11px] sm:inline-flex"
+              className="nx-btn-primary hidden shrink-0 whitespace-nowrap !rounded-full !px-3 !py-1.5 text-[11px] sm:inline-flex"
             >
               Contact
             </Link>
@@ -137,9 +156,9 @@ export const PublicLayout: React.FC = () => {
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Toggle mobile menu"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-800 shadow-soft"
+              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-800 shadow-soft sm:h-9 sm:w-9 sm:rounded-xl"
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
             </button>
           </div>
         </div>
@@ -149,10 +168,10 @@ export const PublicLayout: React.FC = () => {
       {mobileOpen && (
         <div className="fixed inset-0 z-50 flex flex-col justify-end lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
+            className="nx-backdrop-enter fixed inset-0 bg-slate-900/40 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
-          <div className="relative z-10 max-h-[85vh] overflow-y-auto rounded-t-3xl border-t border-slate-200 bg-white px-5 pb-8 pt-4 shadow-2xl">
+          <div className="nx-sheet-enter relative z-10 max-h-[85vh] overflow-y-auto rounded-t-3xl border-t border-slate-200 bg-white px-5 pb-8 pt-4 shadow-2xl">
             <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-slate-200" />
             <div className="flex items-center justify-between border-b border-slate-100 pb-4">
               <Logo size="sm" />
@@ -207,10 +226,10 @@ export const PublicLayout: React.FC = () => {
                 </a>
                 <a
                   href={`mailto:${emailLabel}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700"
+                  className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 font-medium text-slate-700"
                 >
-                  <Mail className="h-3.5 w-3.5 text-slate-500" />
-                  {emailLabel}
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-slate-500" />
+                  <span className="truncate">{emailLabel}</span>
                 </a>
               </div>
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
@@ -230,7 +249,9 @@ export const PublicLayout: React.FC = () => {
       )}
 
       <main className="flex-1 bg-white">
-        <Outlet />
+        <div key={pathname} className="nx-page-enter">
+          <Outlet />
+        </div>
       </main>
 
       <footer className="relative border-t border-slate-200 bg-white">
@@ -549,6 +570,8 @@ export const PublicLayout: React.FC = () => {
           </div>
         </div>
       </footer>
+
+      <BackToTopButton />
 
       {/* Fixed Phone-Style Bottom Navigation Bar */}
       <MobileBottomNav tabs={bottomTabs} />

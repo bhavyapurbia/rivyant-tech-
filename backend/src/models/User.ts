@@ -24,6 +24,7 @@ export interface IUser extends Document {
   rejectionReason?: string;
   managedByLeader?: mongoose.Types.ObjectId | null;
   lastLoginAt?: Date;
+  passwordChangedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -55,6 +56,7 @@ const userSchema = new Schema<IUser>(
     rejectionReason: { type: String, trim: true },
     managedByLeader: { type: Schema.Types.ObjectId, ref: 'User', default: null, index: true },
     lastLoginAt: { type: Date },
+    passwordChangedAt: { type: Date },
   },
   { timestamps: true }
 );

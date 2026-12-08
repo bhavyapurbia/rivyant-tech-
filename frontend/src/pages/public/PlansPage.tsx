@@ -5,6 +5,7 @@ import { api } from '../../services/api';
 import { PricingPlan } from '../../types';
 import { Badge } from '../../components/common/Badge';
 import { SkeletonCard } from '../../components/common/Skeleton';
+import { RevealOnScroll } from '../../components/common/RevealOnScroll';
 
 export const PlansPage: React.FC = () => {
   const [plans, setPlans] = useState<PricingPlan[]>([]);
@@ -19,23 +20,23 @@ export const PlansPage: React.FC = () => {
 
   return (
     <div className="bg-white">
-      <section className="nx-firm-grid border-b border-slate-200/80 py-14">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <section className="nx-firm-grid border-b border-slate-200/80 py-6 sm:py-12">
+        <div className="mx-auto max-w-7xl px-3.5 text-center sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-indigo-700 sm:px-3 sm:py-1 sm:text-xs">
               Engagement Models
             </span>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+            <h1 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:mt-3 sm:text-4xl">
               Simple, <span className="nx-gradient-text">Transparent Plans</span>
             </h1>
-            <p className="mt-3 text-base text-slate-600">
+            <p className="mt-2 text-xs text-slate-600 sm:mt-3 sm:text-base">
               Choose a clear starting package or partner with us on a custom software scope.
             </p>
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-3.5 py-6 sm:px-6 sm:py-12 lg:px-8">
         {loading ? (
           <div className="grid gap-6 lg:grid-cols-3">
             {Array.from({ length: 3 }).map((_, i) => (
@@ -51,13 +52,13 @@ export const PlansPage: React.FC = () => {
           </div>
         ) : (
           <div className="grid gap-6 lg:grid-cols-3">
-            {plans.map((plan) => (
-              <div
-                key={plan._id}
-                className={`nx-card relative flex flex-col overflow-hidden p-8 ${
-                  plan.isFeatured ? 'border-blue-500 ring-2 ring-blue-100 shadow-firm' : ''
-                }`}
-              >
+            {plans.map((plan, idx) => (
+              <RevealOnScroll key={plan._id} delayMs={Math.min(idx * 70, 210)} className="h-full">
+                <div
+                  className={`nx-card nx-card-interactive relative flex h-full flex-col overflow-hidden p-5 sm:p-8 ${
+                    plan.isFeatured ? 'border-blue-500 ring-2 ring-blue-100 shadow-firm' : ''
+                  }`}
+                >
                 {plan.isFeatured && (
                   <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#10B981]" />
                 )}
@@ -90,11 +91,12 @@ export const PlansPage: React.FC = () => {
                   {plan.ctaText || 'Get Started'}
                 </Link>
               </div>
+              </RevealOnScroll>
             ))}
           </div>
         )}
 
-        <div className="nx-card mt-12 flex flex-col items-center justify-between gap-6 border-blue-100 bg-gradient-to-r from-blue-50/70 via-white to-violet-50/60 p-8 sm:flex-row">
+        <RevealOnScroll className="nx-card mt-8 flex flex-col items-start justify-between gap-4 border-blue-100 bg-gradient-to-r from-blue-50/70 via-white to-violet-50/60 p-5 sm:mt-12 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900">Need a Custom Quote?</h3>
             <p className="mt-1 text-sm text-slate-600">
@@ -104,7 +106,7 @@ export const PlansPage: React.FC = () => {
           <Link to="/contact" className="nx-btn-primary shrink-0">
             Contact for Custom Quote
           </Link>
-        </div>
+        </RevealOnScroll>
       </div>
     </div>
   );

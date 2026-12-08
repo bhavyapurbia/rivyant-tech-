@@ -5,6 +5,7 @@ import { api, resolveAssetUrl } from '../../services/api';
 import { PublicProjectDetail } from '../../types';
 import { Badge, getStatusVariant } from '../../components/common/Badge';
 import { SkeletonCard } from '../../components/common/Skeleton';
+import { sanitizeExternalUrl } from '../../utils/contactLinks';
 
 export const PublicProjectDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -70,13 +71,13 @@ export const PublicProjectDetailPage: React.FC = () => {
         </div>
 
         <div className="flex shrink-0 flex-wrap gap-2 sm:gap-3">
-          {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noreferrer" className="nx-btn-primary !px-3.5 !py-2 text-xs sm:!px-4 sm:!py-2.5 sm:text-sm">
+          {sanitizeExternalUrl(project.liveUrl) && (
+            <a href={sanitizeExternalUrl(project.liveUrl)} target="_blank" rel="noopener noreferrer" className="nx-btn-primary !px-3.5 !py-2 text-xs sm:!px-4 sm:!py-2.5 sm:text-sm">
               Live Demo <ExternalLink className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </a>
           )}
-          {project.githubUrl && (
-            <a href={project.githubUrl} target="_blank" rel="noreferrer" className="nx-btn-secondary !px-3.5 !py-2 text-xs sm:!px-4 sm:!py-2.5 sm:text-sm">
+          {sanitizeExternalUrl(project.githubUrl) && (
+            <a href={sanitizeExternalUrl(project.githubUrl)} target="_blank" rel="noopener noreferrer" className="nx-btn-secondary !px-3.5 !py-2 text-xs sm:!px-4 sm:!py-2.5 sm:text-sm">
               Source Code <Github className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </a>
           )}

@@ -2,12 +2,15 @@ import React from 'react';
 import { Globe, Linkedin, User as UserIcon } from 'lucide-react';
 import { User } from '../../types';
 import { resolveAssetUrl } from '../../services/api';
+import { sanitizeExternalUrl } from '../../utils/contactLinks';
 
 export const TeamMemberCard: React.FC<{ member: User; compact?: boolean }> = ({
   member,
   compact = false,
 }) => {
   const title = member.publicTitle || member.specialization || 'Team Specialist';
+  const safeLinkedinUrl = sanitizeExternalUrl(member.linkedinUrl);
+  const safePortfolioUrl = sanitizeExternalUrl(member.portfolioUrl);
 
   return (
     <article
@@ -109,28 +112,28 @@ export const TeamMemberCard: React.FC<{ member: User; compact?: boolean }> = ({
           </div>
         )}
 
-        {(member.linkedinUrl || member.portfolioUrl) && (
+        {(safeLinkedinUrl || safePortfolioUrl) && (
           <div
             className={`mt-auto flex items-center gap-1.5 border-t border-slate-100 sm:gap-2 ${
               compact ? 'mt-3 pt-2.5 sm:pt-3' : 'mt-2 pt-2 sm:mt-4 sm:pt-3.5'
             }`}
           >
-            {member.linkedinUrl && (
+            {safeLinkedinUrl && (
               <a
-                href={member.linkedinUrl}
+                href={safeLinkedinUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label={`${member.name} LinkedIn`}
                 className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-soft transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 sm:h-8 sm:w-8"
               >
                 <Linkedin className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </a>
             )}
-            {member.portfolioUrl && (
+            {safePortfolioUrl && (
               <a
-                href={member.portfolioUrl}
+                href={safePortfolioUrl}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label={`${member.name} Portfolio`}
                 className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-soft transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-700 sm:h-8 sm:w-8"
               >

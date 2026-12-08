@@ -1,4 +1,21 @@
 import { z } from 'zod';
+import { isSafeAssetOrHttpUrl, isSafeHttpUrl } from '../utils/security';
+
+const safeHttpUrl = (label: string) =>
+  z
+    .string()
+    .trim()
+    .refine((val) => isSafeHttpUrl(val), `${label} must be a valid http(s) URL.`)
+    .optional()
+    .or(z.literal(''));
+
+const safeAssetUrl = (label: string) =>
+  z
+    .string()
+    .trim()
+    .refine((val) => isSafeAssetOrHttpUrl(val), `${label} must be a valid image path or http(s) URL.`)
+    .optional()
+    .or(z.literal(''));
 
 const stringOrArray = z
   .union([z.array(z.string().trim()), z.string()])
@@ -24,13 +41,13 @@ export const createMemberSchema = z.object({
   specialization: z.string().trim().optional().or(z.literal('')),
   experience: z.string().trim().optional().or(z.literal('')),
   bio: z.string().trim().optional().or(z.literal('')),
-  linkedinUrl: z.string().trim().optional().or(z.literal('')),
-  githubUrl: z.string().trim().optional().or(z.literal('')),
-  portfolioUrl: z.string().trim().optional().or(z.literal('')),
+  linkedinUrl: safeHttpUrl('LinkedIn URL'),
+  githubUrl: safeHttpUrl('GitHub URL'),
+  portfolioUrl: safeHttpUrl('Portfolio URL'),
   showOnPublicTeam: z.boolean().default(false),
   publicTitle: z.string().trim().optional().or(z.literal('')),
   teamOrder: z.coerce.number().int().min(0).max(9999).default(0),
-  profileImage: z.string().trim().optional().or(z.literal('')),
+  profileImage: safeAssetUrl('Profile image'),
 });
 
 export const updateUserAdminSchema = z.object({
@@ -40,13 +57,13 @@ export const updateUserAdminSchema = z.object({
   specialization: z.string().trim().optional().or(z.literal('')),
   experience: z.string().trim().optional().or(z.literal('')),
   bio: z.string().trim().optional().or(z.literal('')),
-  linkedinUrl: z.string().trim().optional().or(z.literal('')),
-  githubUrl: z.string().trim().optional().or(z.literal('')),
-  portfolioUrl: z.string().trim().optional().or(z.literal('')),
+  linkedinUrl: safeHttpUrl('LinkedIn URL'),
+  githubUrl: safeHttpUrl('GitHub URL'),
+  portfolioUrl: safeHttpUrl('Portfolio URL'),
   showOnPublicTeam: z.boolean().optional(),
   publicTitle: z.string().trim().optional().or(z.literal('')),
   teamOrder: z.coerce.number().int().min(0).max(9999).optional(),
-  profileImage: z.string().trim().optional().or(z.literal('')),
+  profileImage: safeAssetUrl('Profile image'),
 });
 
 export const clientSchema = z.object({
@@ -103,19 +120,19 @@ export const updateInquirySchema = z.object({
 export const settingsSchema = z.object({
   companyName: z.string().trim().min(2).max(100).optional(),
   tagline: z.string().trim().max(200).optional(),
-  logoUrl: z.string().trim().optional().or(z.literal('')),
-  heroImageUrl: z.string().trim().optional().or(z.literal('')),
+  logoUrl: safeAssetUrl('Logo URL'),
+  heroImageUrl: safeAssetUrl('Hero image URL'),
   contactEmail: z.string().trim().email().optional(),
   contactPhone: z.string().trim().optional(),
   whatsappNumber: z.string().trim().optional().or(z.literal('')),
-  whatsappCommunityUrl: z.string().trim().optional().or(z.literal('')),
+  whatsappCommunityUrl: safeHttpUrl('WhatsApp channel URL'),
   address: z.string().trim().optional(),
   socialLinks: z
     .object({
-      linkedin: z.string().trim().optional().or(z.literal('')),
-      github: z.string().trim().optional().or(z.literal('')),
-      twitter: z.string().trim().optional().or(z.literal('')),
-      instagram: z.string().trim().optional().or(z.literal('')),
+      linkedin: safeHttpUrl('LinkedIn URL'),
+      github: safeHttpUrl('GitHub URL'),
+      twitter: safeHttpUrl('Twitter URL'),
+      instagram: safeHttpUrl('Instagram URL'),
     })
     .optional(),
   defaultTheme: z.enum(['light', 'dark']).optional(),

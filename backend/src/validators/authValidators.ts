@@ -1,4 +1,21 @@
 import { z } from 'zod';
+import { isSafeAssetOrHttpUrl, isSafeHttpUrl } from '../utils/security';
+
+const safeHttpUrlField = (label: string) =>
+  z
+    .string()
+    .trim()
+    .refine((val) => isSafeHttpUrl(val), `${label} must be a valid http(s) URL.`)
+    .optional()
+    .or(z.literal(''));
+
+const safeAssetOrUrlField = (label: string) =>
+  z
+    .string()
+    .trim()
+    .refine((val) => isSafeAssetOrHttpUrl(val), `${label} must be a valid image path or http(s) URL.`)
+    .optional()
+    .or(z.literal(''));
 
 export const loginSchema = z.object({
   email: z.string().trim().email('Please provide a valid email address.'),
@@ -22,11 +39,11 @@ export const registerLeaderSchema = z
     ),
     specialization: z.string().trim().min(2, 'Specialization is required.').max(140),
     experience: z.string().trim().min(1, 'Experience is required.').max(100),
-    portfolioUrl: z.string().trim().url('Invalid portfolio URL').optional().or(z.literal('')),
-    githubUrl: z.string().trim().url('Invalid GitHub URL').optional().or(z.literal('')),
-    linkedinUrl: z.string().trim().url('Invalid LinkedIn URL').optional().or(z.literal('')),
+    portfolioUrl: safeHttpUrlField('Portfolio URL'),
+    githubUrl: safeHttpUrlField('GitHub URL'),
+    linkedinUrl: safeHttpUrlField('LinkedIn URL'),
     bio: z.string().trim().min(10, 'Short bio must be at least 10 characters.').max(1500),
-    profileImage: z.string().trim().optional().or(z.literal('')),
+    profileImage: safeAssetOrUrlField('Profile image'),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: 'Passwords do not match.',
@@ -51,10 +68,10 @@ export const updateProfileSchema = z.object({
   experience: z.string().trim().max(100).optional().or(z.literal('')),
   specialization: z.string().trim().max(140).optional().or(z.literal('')),
   bio: z.string().trim().max(1500).optional().or(z.literal('')),
-  linkedinUrl: z.string().trim().optional().or(z.literal('')),
-  githubUrl: z.string().trim().optional().or(z.literal('')),
-  portfolioUrl: z.string().trim().optional().or(z.literal('')),
-  profileImage: z.string().trim().optional().or(z.literal('')),
+  linkedinUrl: safeHttpUrlField('LinkedIn URL'),
+  githubUrl: safeHttpUrlField('GitHub URL'),
+  portfolioUrl: safeHttpUrlField('Portfolio URL'),
+  profileImage: safeAssetOrUrlField('Profile image'),
 });
 
 export const changePasswordSchema = z.object({

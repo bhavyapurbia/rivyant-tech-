@@ -83,11 +83,11 @@ export const MobileBottomNav: React.FC<{ tabs: MobileNavTab[] }> = ({ tabs }) =>
           );
 
           return tab.to ? (
-            <Link key={tab.label} to={tab.to} className="min-w-0">
+            <Link key={tab.label} to={tab.to} className="min-w-0 transition-transform duration-150 active:scale-90">
               {content}
             </Link>
           ) : (
-            <button key={tab.label} type="button" onClick={tab.onClick} className="min-w-0">
+            <button key={tab.label} type="button" onClick={tab.onClick} className="min-w-0 transition-transform duration-150 active:scale-90">
               {content}
             </button>
           );

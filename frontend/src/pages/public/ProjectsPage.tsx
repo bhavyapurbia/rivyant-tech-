@@ -7,6 +7,8 @@ import { Badge, getCategoryVariant, getStatusVariant } from '../../components/co
 import { EmptyState } from '../../components/common/EmptyState';
 import { SkeletonCard } from '../../components/common/Skeleton';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
+import { sanitizeExternalUrl } from '../../utils/contactLinks';
+import { RevealOnScroll } from '../../components/common/RevealOnScroll';
 
 const CATEGORIES = [
   { label: 'All', value: 'All' },
@@ -100,11 +102,11 @@ export const ProjectsPage: React.FC = () => {
             />
           ) : (
             <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-              {projects.map((project) => (
-                <article
-                  key={project._id}
-                  className="nx-card group flex flex-row items-stretch gap-3 overflow-hidden p-3 transition duration-200 hover:shadow-card sm:flex-col sm:gap-0 sm:p-0 sm:hover:-translate-y-1"
-                >
+              {projects.map((project, idx) => (
+                <RevealOnScroll key={project._id} delayMs={Math.min(idx * 50, 200)} className="h-full">
+                  <article
+                    className="nx-card nx-card-interactive group flex h-full flex-row items-stretch gap-3 overflow-hidden p-3 transition duration-200 hover:shadow-card sm:flex-col sm:gap-0 sm:p-0 sm:hover:-translate-y-1"
+                  >
                   {/* Thumbnail: compact left square on mobile, 16:10 banner on tablet/desktop */}
                   <div className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50 sm:aspect-[16/10] sm:h-auto sm:w-full sm:rounded-none sm:border-0 sm:border-b">
                     {project.thumbnail ? (
@@ -179,21 +181,21 @@ export const ProjectsPage: React.FC = () => {
                       >
                         View
                       </Link>
-                      {project.liveUrl && (
+                      {sanitizeExternalUrl(project.liveUrl) && (
                         <a
-                          href={project.liveUrl}
+                          href={sanitizeExternalUrl(project.liveUrl)}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="nx-btn-secondary !px-2.5 !py-1.5 text-[11px] sm:!px-3.5 sm:!py-2 sm:text-xs"
                         >
                           Live <ExternalLink className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                         </a>
                       )}
-                      {project.githubUrl && (
+                      {sanitizeExternalUrl(project.githubUrl) && (
                         <a
-                          href={project.githubUrl}
+                          href={sanitizeExternalUrl(project.githubUrl)}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           aria-label="GitHub repository"
                           className="nx-btn-secondary !px-2 !py-1.5 text-[11px] sm:!px-2.5 sm:!py-2 sm:text-xs"
                         >
@@ -203,6 +205,7 @@ export const ProjectsPage: React.FC = () => {
                     </div>
                   </div>
                 </article>
+                </RevealOnScroll>
               ))}
             </div>
           )}

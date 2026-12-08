@@ -13,6 +13,7 @@ import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { validateBody } from './middleware/validate';
 import { contactInquirySchema } from './validators/publicValidators';
 import { submitContactInquiry } from './controllers/publicController';
+import { sanitizeRequestMiddleware } from './utils/security';
 
 import authRoutes from './routes/authRoutes';
 import publicRoutes from './routes/publicRoutes';
@@ -29,6 +30,7 @@ ensureUploadDirs();
 
 const app = express();
 
+app.disable('x-powered-by');
 app.set('trust proxy', 1);
 
 app.use(
@@ -61,6 +63,7 @@ app.use(compression());
 app.use(express.json({ limit: '2mb' }));
 app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 app.use(cookieParser());
+app.use(sanitizeRequestMiddleware);
 
 if (env.nodeEnv !== 'test') {
   app.use(morgan('dev'));
@@ -100,6 +103,15 @@ if (env.serveStaticFrontend) {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   }
+} else {
+  app.get('/', (_req, res) => {
+    res.json({
+      success: true,
+      service: 'rivyant-api',
+      status: 'running',
+      health: '/api/health',
+    });
+  });
 }
 
 app.use(notFoundHandler);

@@ -6,6 +6,7 @@ import { useSiteSettings } from '../../context/SiteSettingsContext';
 import { SkeletonCard } from '../../components/common/Skeleton';
 import { EmptyState } from '../../components/common/EmptyState';
 import { TeamMemberCard } from '../../components/public/TeamMemberCard';
+import { RevealOnScroll } from '../../components/common/RevealOnScroll';
 import { STUDIO_VISUALS } from '../../utils/serviceVisuals';
 
 export const TeamPage: React.FC = () => {
@@ -64,8 +65,10 @@ export const TeamPage: React.FC = () => {
           />
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
-            {team.map((member) => (
-              <TeamMemberCard key={member._id} member={member} />
+            {team.map((member, idx) => (
+              <RevealOnScroll key={member._id} delayMs={Math.min(idx * 55, 220)} className="h-full">
+                <TeamMemberCard member={member} />
+              </RevealOnScroll>
             ))}
           </div>
         )}

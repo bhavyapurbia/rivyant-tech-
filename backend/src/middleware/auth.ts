@@ -11,6 +11,7 @@ export interface AuthenticatedRequest extends Request {
 interface TokenPayload {
   userId: string;
   role: UserRole;
+  iat?: number;
 }
 
 export const signAuthToken = (user: IUser): string => {
@@ -49,6 +50,14 @@ export const authenticate = async (
 
     if (!user) {
       throw new ApiError(401, 'Account no longer exists.');
+    }
+
+    if (
+      user.passwordChangedAt &&
+      typeof decoded.iat === 'number' &&
+      decoded.iat * 1000 < user.passwordChangedAt.getTime() - 1000
+    ) {
+      throw new ApiError(401, 'Password was changed recently. Please log in again.');
     }
 
     req.user = user;

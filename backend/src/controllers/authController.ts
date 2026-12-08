@@ -6,6 +6,7 @@ import { ApiError, asyncHandler } from '../utils/apiError';
 import { AuthenticatedRequest, signAuthToken } from '../middleware/auth';
 import { recordActivity } from '../services/auditService';
 import { notifyAllAdmins } from '../services/notificationService';
+import { escapeHtml } from '../utils/security';
 
 const sanitizeUser = (user: any) => ({
   _id: user._id,
@@ -94,8 +95,8 @@ export const registerLeader = asyncHandler(async (req: AuthenticatedRequest, res
     `${leader.name} (${leader.specialization}) submitted a Team Leader registration awaiting approval.`,
     '/admin/leaders',
     `New Team Leader Registration: ${leader.name}`,
-    `<p><strong>${leader.name}</strong> (${leader.email}) has applied to join Rivyant as a Team Leader.</p>
-     <p>Specialization: ${leader.specialization}<br/>Experience: ${leader.experience}</p>
+    `<p><strong>${escapeHtml(leader.name)}</strong> (${escapeHtml(leader.email)}) has applied to join Rivyant as a Team Leader.</p>
+     <p>Specialization: ${escapeHtml(leader.specialization)}<br/>Experience: ${escapeHtml(leader.experience)}</p>
      <p>Please review and approve or reject this application in the Rivyant Admin Panel.</p>`
   );
 
@@ -198,6 +199,7 @@ export const changePassword = asyncHandler(async (req: AuthenticatedRequest, res
   }
 
   user.passwordHash = await bcrypt.hash(newPassword, 12);
+  user.passwordChangedAt = new Date();
   await user.save();
 
   res.json({ success: true, message: 'Password updated successfully.' });

@@ -15,6 +15,11 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   html,
   body {
     background-color: #ffffff;
@@ -83,6 +88,8 @@
 }
 
 .nx-btn-primary {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -94,7 +101,22 @@
   padding: 0.625rem 1.25rem;
   border-radius: 0.625rem;
   box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.35);
-  transition: transform 120ms ease, box-shadow 150ms ease, filter 150ms ease, opacity 150ms ease;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, filter 180ms ease, opacity 150ms ease;
+}
+
+.nx-btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.nx-btn-primary:hover:not(:disabled)::after {
+  transform: translateX(300%) skewX(-18deg);
 }
 
 .nx-btn-primary:hover:not(:disabled) {
@@ -124,8 +146,178 @@
   transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease;
 }
 
+.nx-btn-primary:active:not(:disabled),
+.nx-btn-secondary:active:not(:disabled) {
+  transform: scale(0.965);
+}
+
+.nx-card-interactive {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 220ms ease;
+}
+
+.nx-card-interactive:active {
+  transform: scale(0.988);
+}
+
+@keyframes nxClickRipple {
+  0% {
+    opacity: 0.5;
+    transform: translate(-50%, -50%) scale(0.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.7);
+  }
+}
+
+.nx-click-ripple {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  pointer-events: none;
+  z-index: 60;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, rgba(124, 58, 237, 0.16) 55%, transparent 75%);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+  animation: nxClickRipple 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .nx-btn-secondary:hover:not(:disabled) {
   background-color: #f8fafc;
   border-color: #93c5fd;
   color: #2563eb;
+}
+
+@keyframes nxPageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nxHeroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nxSheetUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes nxBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes nxFloatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+.nx-page-enter {
+  animation: nxPageEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nx-hero-stagger {
+  opacity: 0;
+  animation: nxHeroFadeUp 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nx-sheet-enter {
+  animation: nxSheetUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.nx-backdrop-enter {
+  animation: nxBackdropIn 220ms ease-out both;
+}
+
+.nx-float-slow {
+  animation: nxFloatSlow 7s ease-in-out infinite;
+}
+
+.nx-reveal {
+  opacity: 0;
+  transition:
+    opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.nx-reveal-up {
+  transform: translate3d(0, 22px, 0);
+}
+
+.nx-reveal-left {
+  transform: translate3d(-24px, 0, 0);
+}
+
+.nx-reveal-right {
+  transform: translate3d(24px, 0, 0);
+}
+
+.nx-reveal-scale {
+  transform: scale(0.95) translate3d(0, 14px, 0);
+}
+
+.nx-reveal.nx-reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nx-page-enter,
+  .nx-hero-stagger,
+  .nx-sheet-enter,
+  .nx-backdrop-enter,
+  .nx-float-slow,
+  .nx-click-ripple {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .nx-btn-primary::after {
+    display: none;
+  }
+
+  .nx-reveal,
+  .nx-reveal-up,
+  .nx-reveal-left,
+  .nx-reveal-right,
+  .nx-reveal-scale,
+  .nx-reveal.nx-reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

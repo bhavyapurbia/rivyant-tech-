@@ -23,6 +23,7 @@ import { Badge } from '../../components/common/Badge';
 import { ContactFormSection } from '../../components/public/ContactFormSection';
 import { LocationMapCard } from '../../components/public/LocationMapCard';
 import { HorizontalSlider } from '../../components/common/HorizontalSlider';
+import { RevealOnScroll } from '../../components/common/RevealOnScroll';
 import { TeamMemberCard } from '../../components/public/TeamMemberCard';
 import { getStudioAccent } from '../../utils/studioAccents';
 import { STUDIO_VISUALS } from '../../utils/serviceVisuals';
@@ -108,17 +109,17 @@ export const HomePage: React.FC = () => {
       {/* Horizontal Quick Service Chips Bar (Swipeable Right-to-Left like reference) */}
       {services.length > 0 && (
         <div className="border-b border-slate-200/80 bg-white">
-          <div className="no-scrollbar mx-auto flex max-w-7xl items-center gap-2.5 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
+          <div className="no-scrollbar mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-3.5 py-2 sm:gap-2.5 sm:px-6 sm:py-3 lg:px-8">
             {services.map((service, idx) => {
               const accent = getStudioAccent(idx);
               return (
                 <Link
                   key={service._id}
                   to={`/services#${service.slug}`}
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-soft transition hover:border-blue-300 hover:text-blue-600"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 shadow-soft transition hover:border-blue-300 hover:text-blue-600 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-xs"
                 >
-                  <span className={`flex h-6 w-6 items-center justify-center rounded-lg ${accent.iconBg} ${accent.iconText}`}>
-                    <ServiceIcon name={service.iconName} className="h-3.5 w-3.5" />
+                  <span className={`flex h-5 w-5 items-center justify-center rounded-lg sm:h-6 sm:w-6 ${accent.iconBg} ${accent.iconText}`}>
+                    <ServiceIcon name={service.iconName} className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   </span>
                   <span className="whitespace-nowrap">{service.title}</span>
                 </Link>
@@ -129,54 +130,75 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* Hero Section */}
-      <section className="nx-firm-grid relative overflow-hidden border-b border-slate-200/80 py-10 sm:py-20">
+      <section className="nx-firm-grid relative overflow-hidden border-b border-slate-200/80 py-6 sm:py-16 lg:py-20">
         <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-blue-100/70 blur-3xl" />
         <div className="pointer-events-none absolute right-0 top-10 h-80 w-80 rounded-full bg-violet-100/60 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-1/3 h-64 w-64 rounded-full bg-emerald-100/50 blur-3xl" />
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-6 px-3.5 sm:gap-12 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
-            <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-soft">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            <div
+              style={{ animationDelay: '40ms' }}
+              className="nx-hero-stagger inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-700 shadow-soft sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 sm:h-2 sm:w-2" />
               <span className="text-[#2563EB]">{settings?.tagline || 'Technology & Digital Solutions Firm'}</span>
             </div>
 
-            <h1 className="mt-5 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-[54px] lg:leading-[1.1]">
+            <h1
+              style={{ animationDelay: '110ms' }}
+              className="nx-hero-stagger mt-3.5 font-display text-[26px] font-extrabold leading-[1.16] tracking-tight text-slate-900 sm:mt-5 sm:text-5xl lg:text-[54px] lg:leading-[1.1]"
+            >
               {headlineLead}{' '}
               {headlineAccent && <span className="nx-gradient-text">{headlineAccent}</span>}
             </h1>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-slate-600 sm:mt-5 sm:text-lg">
+            <p
+              style={{ animationDelay: '180ms' }}
+              className="nx-hero-stagger mt-2.5 max-w-2xl text-[13px] leading-relaxed text-slate-600 sm:mt-5 sm:text-lg"
+            >
               {settings?.heroSubtitle ||
                 `${companyName} builds modern websites, applications, and digital solutions that help businesses grow, work smarter, and stand out in the digital world.`}
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3 sm:mt-8">
-              <Link to="/projects" className="nx-btn-primary !rounded-full !px-6 !py-2.5 text-sm sm:!px-7 sm:!py-3">
+            <div
+              style={{ animationDelay: '240ms' }}
+              className="nx-hero-stagger mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-wrap sm:items-center sm:gap-3"
+            >
+              <Link
+                to="/projects"
+                className="nx-btn-primary w-full justify-center whitespace-nowrap !rounded-full !px-3 !py-2.5 text-xs sm:w-auto sm:!px-7 sm:!py-3 sm:text-sm"
+              >
                 Explore Our Work
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" />
               </Link>
-              <a href="#contact" className="nx-btn-secondary !rounded-full !px-6 !py-2.5 text-sm sm:!px-7 sm:!py-3">
+              <a
+                href="#contact"
+                className="nx-btn-secondary w-full justify-center whitespace-nowrap !rounded-full !px-3 !py-2.5 text-xs sm:w-auto sm:!px-7 sm:!py-3 sm:text-sm"
+              >
                 Start Your Project
               </a>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 border-t border-slate-200/80 pt-5 text-xs font-medium text-slate-600 sm:mt-10 sm:pt-6">
-              <div className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
+            <div
+              style={{ animationDelay: '300ms' }}
+              className="nx-hero-stagger mt-5 flex flex-wrap items-center gap-x-3.5 gap-y-2 border-t border-slate-200/80 pt-4 text-[11px] font-medium text-slate-600 sm:mt-10 sm:gap-x-5 sm:gap-y-2.5 sm:pt-6 sm:text-xs"
+            >
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 sm:h-5 sm:w-5">
+                  <CheckCircle2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </span>
                 <span>Full-Stack Web & Software</span>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600 sm:h-5 sm:w-5">
+                  <CheckCircle2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </span>
                 <span>Security-First Architecture</span>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-violet-50 text-violet-600">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
+              <div className="flex items-center gap-1.5 sm:gap-2">
+                <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-violet-50 text-violet-600 sm:h-5 sm:w-5">
+                  <CheckCircle2 className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                 </span>
                 <span>Transparent Milestone Delivery</span>
               </div>
@@ -184,31 +206,31 @@ export const HomePage: React.FC = () => {
           </div>
 
           {/* Hero Showcase Frame */}
-          <div className="lg:col-span-5">
-            <div className="relative rounded-3xl bg-gradient-to-br from-blue-100 via-violet-100 to-emerald-100 p-2 shadow-firm">
-              <div className="overflow-hidden rounded-2xl border border-white/80 bg-white">
-                <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-4 py-2">
+          <div style={{ animationDelay: '160ms' }} className="nx-hero-stagger lg:col-span-5">
+            <div className="nx-float-slow relative rounded-2xl bg-gradient-to-br from-blue-100 via-violet-100 to-emerald-100 p-1.5 shadow-firm sm:rounded-3xl sm:p-2">
+              <div className="overflow-hidden rounded-xl border border-white/80 bg-white sm:rounded-2xl">
+                <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-3 py-1.5 sm:px-4 sm:py-2">
                   <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                    <span className="h-2 w-2 rounded-full bg-rose-400 sm:h-2.5 sm:w-2.5" />
+                    <span className="h-2 w-2 rounded-full bg-amber-400 sm:h-2.5 sm:w-2.5" />
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 sm:h-2.5 sm:w-2.5" />
                   </div>
-                  <span className="text-[11px] font-medium text-slate-500">
+                  <span className="text-[10px] font-medium text-slate-500 sm:text-[11px]">
                     {companyName.toLowerCase()}.studio
                   </span>
                 </div>
                 <img
                   src={heroImage}
                   alt={`${companyName} modern website and digital platform showcase`}
-                  className="h-auto w-full object-cover"
+                  className="aspect-[16/10] w-full object-cover sm:aspect-auto sm:h-auto"
                 />
               </div>
 
-              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white/95 px-4 py-2 text-xs shadow-soft">
+              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/95 px-3 py-1.5 text-[11px] shadow-soft sm:mt-2 sm:rounded-2xl sm:px-4 sm:py-2 sm:text-xs">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
                   <Sparkles className="h-3.5 w-3.5 text-violet-600" /> Production-Ready Engineering
                 </span>
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
+                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 sm:px-2.5 sm:text-[11px]">
                   Verified Delivery
                 </span>
               </div>
@@ -218,32 +240,34 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Firm Engineering Pillars Sliding Strip */}
-      <section className="border-b border-slate-200/80 bg-white py-5">
-        <div className="no-scrollbar mx-auto flex max-w-7xl snap-x snap-mandatory gap-3 overflow-x-auto px-4 sm:px-6 lg:grid lg:grid-cols-4 lg:gap-4 lg:px-8">
-          {FIRM_PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={pillar.label}
-                className="flex w-[260px] shrink-0 snap-start items-center gap-3.5 rounded-2xl border border-slate-100 bg-slate-50/70 px-4 py-3 lg:w-auto"
-              >
-                <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ring-1 ${pillar.bg}`}>
-                  <Icon className="h-5 w-5" />
+      <section className="border-b border-slate-200/80 bg-white py-3.5 sm:py-5">
+        <RevealOnScroll>
+          <div className="no-scrollbar mx-auto flex max-w-7xl snap-x snap-mandatory gap-2.5 overflow-x-auto px-3.5 sm:gap-3 sm:px-6 lg:grid lg:grid-cols-4 lg:gap-4 lg:px-8">
+            {FIRM_PILLARS.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={pillar.label}
+                  className="flex w-[225px] shrink-0 snap-start items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-soft sm:w-[260px] sm:gap-3.5 sm:rounded-2xl sm:px-4 sm:py-3 lg:w-auto"
+                >
+                  <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 sm:h-10 sm:w-10 ${pillar.bg}`}>
+                    <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="truncate text-xs font-bold text-slate-900">{pillar.label}</div>
+                    <div className="truncate text-[10.5px] text-slate-500 sm:text-[11px]">{pillar.sub}</div>
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <div className="truncate text-xs font-bold text-slate-900">{pillar.label}</div>
-                  <div className="truncate text-[11px] text-slate-500">{pillar.sub}</div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        </RevealOnScroll>
       </section>
 
       {/* Delivery Process Horizontal Sliding Roadmap */}
       {processSteps.length > 0 && (
-        <section className="border-t border-slate-200/80 bg-slate-50/50 py-10 sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="border-t border-slate-200/80 bg-slate-50/50 py-8 sm:py-14">
+          <RevealOnScroll className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
             <HorizontalSlider
               badge="How We Work"
               badgeClassName="bg-amber-50 text-amber-800"
@@ -256,7 +280,7 @@ export const HomePage: React.FC = () => {
                 return (
                   <div
                     key={step.num}
-                    className="group relative flex h-56 w-[74vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900 p-5 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-firm sm:h-60 sm:w-[250px]"
+                    className="group relative flex h-48 w-[68vw] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-2xl border border-slate-200/90 bg-slate-900 p-4 shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-firm sm:h-60 sm:w-[250px] sm:p-5"
                   >
                     <img
                       src={bgImg}
@@ -286,13 +310,13 @@ export const HomePage: React.FC = () => {
                 );
               })}
             </HorizontalSlider>
-          </div>
+          </RevealOnScroll>
         </section>
       )}
 
       {/* Plans Horizontal Sliding Section */}
-      <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-t border-slate-200/80 bg-white py-8 sm:py-14">
+        <RevealOnScroll className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <HorizontalSlider
             badge="Flexible Engagements"
             badgeClassName="bg-indigo-50 text-indigo-700"
@@ -305,7 +329,7 @@ export const HomePage: React.FC = () => {
               plans.map((plan) => (
                 <div
                   key={plan._id}
-                  className={`nx-card relative flex w-[82vw] shrink-0 snap-start flex-col overflow-hidden p-6 sm:w-[340px] sm:p-7 lg:w-[360px] ${
+                  className={`nx-card relative flex w-[78vw] shrink-0 snap-start flex-col overflow-hidden p-5 sm:w-[340px] sm:p-7 lg:w-[360px] ${
                     plan.isFeatured ? 'border-blue-500 ring-2 ring-blue-100 shadow-firm' : ''
                   }`}
                 >
@@ -351,12 +375,12 @@ export const HomePage: React.FC = () => {
               </div>
             )}
           </HorizontalSlider>
-        </div>
+        </RevealOnScroll>
       </section>
 
       {/* Architectural Tech Vision Banner */}
       <section className="border-t border-slate-200/80 bg-white py-8 sm:py-12">
-        <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+        <RevealOnScroll variant="scale" className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <div className="relative overflow-hidden rounded-2xl border border-slate-200/80 shadow-firm sm:rounded-3xl">
             <img
               src={STUDIO_VISUALS.skylineBanner}
@@ -382,13 +406,13 @@ export const HomePage: React.FC = () => {
               </Link>
             </div>
           </div>
-        </div>
+        </RevealOnScroll>
       </section>
 
       {/* Team Horizontal Sliding Section */}
       {team.length > 0 && (
         <section className="border-t border-slate-200/80 bg-white py-8 sm:py-14">
-          <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+          <RevealOnScroll className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
             <HorizontalSlider
               badge="Leadership & Engineering"
               badgeClassName="bg-sky-50 text-sky-700"
@@ -402,14 +426,14 @@ export const HomePage: React.FC = () => {
                 </div>
               ))}
             </HorizontalSlider>
-          </div>
+          </RevealOnScroll>
         </section>
       )}
 
       {/* Testimonials Horizontal Sliding Section */}
       {testimonials.length > 0 && (
-        <section className="border-t border-slate-200/80 bg-slate-50/60 py-12 sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="border-t border-slate-200/80 bg-slate-50/60 py-8 sm:py-14">
+          <RevealOnScroll className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
             <HorizontalSlider
               badge="Client Feedback"
               badgeClassName="bg-rose-50 text-rose-700"
@@ -420,7 +444,7 @@ export const HomePage: React.FC = () => {
                 return (
                   <div
                     key={t._id}
-                    className="nx-card relative flex w-[80vw] shrink-0 snap-start flex-col justify-between overflow-hidden p-6 sm:w-[340px]"
+                    className="nx-card relative flex w-[78vw] shrink-0 snap-start flex-col justify-between overflow-hidden p-5 sm:w-[340px] sm:p-6"
                   >
                     <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent.borderTop}`} />
                     <div>
@@ -441,15 +465,15 @@ export const HomePage: React.FC = () => {
                 );
               })}
             </HorizontalSlider>
-          </div>
+          </RevealOnScroll>
         </section>
       )}
 
       {/* Contact Section */}
-      <section id="contact" className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <section id="contact" className="border-t border-slate-200/80 bg-white py-8 sm:py-14">
+        <RevealOnScroll className="mx-auto grid max-w-7xl gap-6 px-3.5 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <div className="h-full rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 via-white to-violet-50/60 p-6 sm:p-8">
+            <div className="h-full rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 via-white to-violet-50/60 p-5 sm:p-8">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700 shadow-soft">
                 Start a Conversation
               </span>
@@ -504,11 +528,11 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-7">
             <ContactFormSection services={services} />
           </div>
-        </div>
+        </RevealOnScroll>
 
-        <div className="mx-auto mt-8 max-w-7xl px-4 sm:mt-10 sm:px-6 lg:px-8">
+        <RevealOnScroll delayMs={80} className="mx-auto mt-6 max-w-7xl px-3.5 sm:mt-10 sm:px-6 lg:px-8">
           <LocationMapCard heightClassName="h-[240px] sm:h-[320px]" />
-        </div>
+        </RevealOnScroll>
       </section>
     </div>
   );

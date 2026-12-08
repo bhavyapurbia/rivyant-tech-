@@ -11,6 +11,7 @@ import { SiteSettings } from '../models/SiteSettings';
 import { ApiError, asyncHandler } from '../utils/apiError';
 import { notifyAllAdmins } from '../services/notificationService';
 import { recordActivity } from '../services/auditService';
+import { escapeHtml } from '../utils/security';
 
 const formatPublicProjectSummary = (project: any) => ({
   _id: project._id,
@@ -101,8 +102,8 @@ export const getPublicProjects = asyncHandler(async (req: Request, res: Response
     isArchived: false,
   };
 
-  if (category && category !== 'All') {
-    query.category = category;
+  if (typeof category === 'string' && category.trim() && category !== 'All') {
+    query.category = category.trim();
   }
 
   if (search && typeof search === 'string' && search.trim()) {
@@ -203,12 +204,12 @@ export const submitContactInquiry = asyncHandler(async (req: Request, res: Respo
     `${name}${company ? ` (${company})` : ''} inquired about ${serviceInterestedIn}.`,
     '/admin/inquiries',
     `New Rivyant Project Inquiry: ${name}`,
-    `<p><strong>Name:</strong> ${name}</p>
-     <p><strong>Email:</strong> ${email}</p>
-     <p><strong>Company:</strong> ${company || 'N/A'}</p>
-     <p><strong>Service:</strong> ${serviceInterestedIn}</p>
-     <p><strong>Budget:</strong> ${budgetRange || 'Not specified'}</p>
-     <p><strong>Message:</strong><br/>${message}</p>`
+    `<p><strong>Name:</strong> ${escapeHtml(name)}</p>
+     <p><strong>Email:</strong> ${escapeHtml(email)}</p>
+     <p><strong>Company:</strong> ${escapeHtml(company || 'N/A')}</p>
+     <p><strong>Service:</strong> ${escapeHtml(serviceInterestedIn)}</p>
+     <p><strong>Budget:</strong> ${escapeHtml(budgetRange || 'Not specified')}</p>
+     <p><strong>Message:</strong><br/>${escapeHtml(message)}</p>`
   );
 
   res.status(201).json({

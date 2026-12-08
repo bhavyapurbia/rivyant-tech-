@@ -1,4 +1,21 @@
 import { z } from 'zod';
+import { isSafeAssetOrHttpUrl, isSafeHttpUrl } from '../utils/security';
+
+const safeHttpUrl = (label: string) =>
+  z
+    .string()
+    .trim()
+    .refine((val) => isSafeHttpUrl(val), `${label} must be a valid http(s) URL.`)
+    .optional()
+    .or(z.literal(''));
+
+const safeAssetUrl = (label: string) =>
+  z
+    .string()
+    .trim()
+    .refine((val) => isSafeAssetOrHttpUrl(val), `${label} must be a valid image path or http(s) URL.`)
+    .optional()
+    .or(z.literal(''));
 
 const stringOrArrayToStringArray = z
   .union([z.array(z.string().trim()), z.string()])
@@ -47,8 +64,8 @@ export const createProjectSchema = z.object({
     .object({
       provider: z.string().trim().optional().or(z.literal('')),
       platform: z.string().trim().optional().or(z.literal('')),
-      productionUrl: z.string().trim().optional().or(z.literal('')),
-      stagingUrl: z.string().trim().optional().or(z.literal('')),
+      productionUrl: safeHttpUrl('Production URL'),
+      stagingUrl: safeHttpUrl('Staging URL'),
       domainName: z.string().trim().optional().or(z.literal('')),
       domainRegistrar: z.string().trim().optional().or(z.literal('')),
       domainExpiryDate: z.string().optional().nullable().or(z.literal('')),
@@ -58,26 +75,26 @@ export const createProjectSchema = z.object({
       deploymentNotes: z.string().trim().max(2000).optional().or(z.literal('')),
     })
     .optional(),
-  repositoryUrl: z.string().trim().optional().or(z.literal('')),
+  repositoryUrl: safeHttpUrl('Repository URL'),
   budget: z.string().trim().optional().or(z.literal('')),
   internalNotes: z.string().trim().max(4000).optional().or(z.literal('')),
-  images: z.array(z.string()).optional().default([]),
+  images: z.array(z.string().trim().refine((v) => isSafeAssetOrHttpUrl(v), 'Invalid image URL')).optional().default([]),
   publicVisibility: z.enum(['private', 'internal', 'public']).default('private'),
   publicConfig: z
     .object({
       isPublished: z.boolean().optional(),
       publicTitle: z.string().trim().max(180).optional().or(z.literal('')),
       publicDescription: z.string().trim().max(5000).optional().or(z.literal('')),
-      thumbnail: z.string().trim().optional().or(z.literal('')),
-      galleryImages: z.array(z.string()).optional(),
+      thumbnail: safeAssetUrl('Thumbnail'),
+      galleryImages: z.array(z.string().trim().refine((v) => isSafeAssetOrHttpUrl(v), 'Invalid gallery image URL')).optional(),
       caseStudy: z.string().trim().max(15000).optional().or(z.literal('')),
       showClientName: z.boolean().optional(),
       publicClientName: z.string().trim().max(160).optional().or(z.literal('')),
       showProgress: z.boolean().optional(),
       showLeader: z.boolean().optional(),
       publicTeamCredits: stringOrArrayToStringArray,
-      liveUrl: z.string().trim().optional().or(z.literal('')),
-      publicGithubUrl: z.string().trim().optional().or(z.literal('')),
+      liveUrl: safeHttpUrl('Live URL'),
+      publicGithubUrl: safeHttpUrl('Public GitHub URL'),
     })
     .optional(),
 });
@@ -92,16 +109,16 @@ export const publishProjectSchema = z.object({
   slug: z.string().trim().min(2).max(180).optional(),
   publicTitle: z.string().trim().min(2).max(180).optional(),
   publicDescription: z.string().trim().max(5000).optional(),
-  thumbnail: z.string().trim().optional().or(z.literal('')),
-  galleryImages: z.array(z.string()).optional(),
+  thumbnail: safeAssetUrl('Thumbnail'),
+  galleryImages: z.array(z.string().trim().refine((v) => isSafeAssetOrHttpUrl(v), 'Invalid gallery image URL')).optional(),
   caseStudy: z.string().trim().max(15000).optional().or(z.literal('')),
   showClientName: z.boolean().optional(),
   publicClientName: z.string().trim().max(160).optional().or(z.literal('')),
   showProgress: z.boolean().optional(),
   showLeader: z.boolean().optional(),
   publicTeamCredits: stringOrArrayToStringArray,
-  liveUrl: z.string().trim().optional().or(z.literal('')),
-  publicGithubUrl: z.string().trim().optional().or(z.literal('')),
+  liveUrl: safeHttpUrl('Live URL'),
+  publicGithubUrl: safeHttpUrl('Public GitHub URL'),
   category: z.enum(['Websites', 'Applications', 'E-Commerce', 'UI/UX', 'Software']).optional(),
   technologies: stringOrArrayToStringArray,
   actualCompletionDate: z.string().optional().nullable().or(z.literal('')),

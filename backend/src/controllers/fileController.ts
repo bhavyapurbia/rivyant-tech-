@@ -13,11 +13,15 @@ import {
   saveBufferToStorage,
 } from '../utils/storage';
 import { ensureProjectAccess } from './projectController';
+import { assertSafeUploadedFile } from '../utils/security';
+
+const SAFE_PUBLIC_IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif']);
 
 export const uploadPublicImage = asyncHandler(async (req: AuthenticatedRequest, res: Response) => {
   if (!req.file) {
     throw new ApiError(400, 'Please select an image file to upload.');
   }
+  assertSafeUploadedFile(req.file, 'image');
   const stored = await saveBufferToStorage(
     req.file.buffer,
     req.file.originalname,
@@ -45,8 +49,13 @@ export const servePublicMedia = asyncHandler(async (req: Request, res: Response)
 
   const asset = await MediaAsset.findOne({ storedName: safeName, visibility: 'public' });
   if (asset) {
-    res.setHeader('Content-Type', asset.mimeType || 'application/octet-stream');
+    const safeMime = SAFE_PUBLIC_IMAGE_MIMES.has(asset.mimeType)
+      ? asset.mimeType
+      : 'application/octet-stream';
+    res.setHeader('Content-Type', safeMime);
     res.setHeader('Content-Length', asset.size.toString());
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'none'");
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     res.send(asset.data);
     return;
@@ -54,6 +63,8 @@ export const servePublicMedia = asyncHandler(async (req: Request, res: Response)
 
   const filePath = getPublicFilePath(safeName);
   if (fs.existsSync(filePath)) {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'none'");
     res.sendFile(filePath);
     return;
   }
@@ -65,6 +76,7 @@ export const uploadProjectFile = asyncHandler(async (req: AuthenticatedRequest, 
   if (!req.file) {
     throw new ApiError(400, 'Please select a file to upload.');
   }
+  assertSafeUploadedFile(req.file, 'document');
   const { projectId, taskId, category = 'document', isPublic = 'false' } = req.body;
   if (!projectId) {
     throw new ApiError(400, 'Project ID is required.');
@@ -136,12 +148,16 @@ export const downloadPrivateFile = asyncHandler(async (req: AuthenticatedRequest
 
   await ensureProjectAccess(fileDoc.project.toString(), req.user);
 
+  const safeDownloadName = path.basename(fileDoc.originalName || 'download').replace(/[\r\n"]/g, '_');
+
   const asset = await MediaAsset.findOne({ storedName: fileDoc.storedName });
   if (asset) {
     res.setHeader('Content-Type', asset.mimeType || fileDoc.mimeType || 'application/octet-stream');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Content-Security-Policy', "default-src 'none'");
     res.setHeader(
       'Content-Disposition',
-      `attachment; filename="${encodeURIComponent(fileDoc.originalName)}"`
+      `attachment; filename="${encodeURIComponent(safeDownloadName)}"`
     );
     res.send(asset.data);
     return;

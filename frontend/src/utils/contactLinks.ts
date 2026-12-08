@@ -1,5 +1,18 @@
 import { SiteSettings } from '../types';
 
+export const sanitizeExternalUrl = (raw?: string): string => {
+  if (!raw || !raw.trim()) return '';
+  try {
+    const parsed = new URL(raw.trim());
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+    return '';
+  } catch {
+    return '';
+  }
+};
+
 export const sanitizePhoneDigits = (raw?: string): string =>
   (raw || '').replace(/[^\d]/g, '');
 
@@ -22,8 +35,7 @@ export const getWhatsappChatHref = (settings?: SiteSettings | null, customText?:
 };
 
 export const getWhatsappCommunityHref = (settings?: SiteSettings | null): string => {
-  if (settings?.whatsappCommunityUrl?.trim()) {
-    return settings.whatsappCommunityUrl.trim();
-  }
+  const safe = sanitizeExternalUrl(settings?.whatsappCommunityUrl);
+  if (safe) return safe;
   return 'https://whatsapp.com/channel/0029Vb9G7487NoZydsuOwY2W';
 };

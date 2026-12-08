@@ -1,35 +1,37 @@
 import React from 'react';
 import { Instagram, Linkedin, MessageCircle } from 'lucide-react';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
-import { getWhatsappChatHref } from '../../utils/contactLinks';
+import { getWhatsappChatHref, sanitizeExternalUrl } from '../../utils/contactLinks';
 
 interface SocialAppIconsProps {
   size?: 'sm' | 'md';
   primaryOnly?: boolean;
+  nowrap?: boolean;
   className?: string;
 }
 
 export const SocialAppIcons: React.FC<SocialAppIconsProps> = ({
   size = 'md',
   primaryOnly = false,
+  nowrap = false,
   className = '',
 }) => {
   const { settings } = useSiteSettings();
 
   const whatsappHref = getWhatsappChatHref(settings);
   const instagramHref =
-    settings?.socialLinks?.instagram?.trim() ||
+    sanitizeExternalUrl(settings?.socialLinks?.instagram) ||
     'https://www.instagram.com/rivyanttech?knvt=MThmdHJ3NHl2M2F3dA==';
   const linkedinHref = primaryOnly
     ? ''
-    : settings?.socialLinks?.linkedin?.trim() ||
+    : sanitizeExternalUrl(settings?.socialLinks?.linkedin) ||
       'https://www.linkedin.com/in/rivyant-tech-62522b454/';
 
   const boxClass = size === 'sm' ? 'h-7 w-7 rounded-lg' : 'h-9 w-9 rounded-lg';
   const iconClass = size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4';
 
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <div className={`flex ${nowrap ? 'shrink-0 flex-nowrap' : 'flex-wrap'} items-center gap-2 ${className}`}>
       <a
         href={whatsappHref}
         target="_blank"

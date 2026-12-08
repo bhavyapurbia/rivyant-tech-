@@ -8,6 +8,7 @@ import { ServiceIcon } from '../../components/common/ServiceIcon';
 import { SkeletonCard } from '../../components/common/Skeleton';
 import { getStudioAccent } from '../../utils/studioAccents';
 import { assignUniqueServiceImages } from '../../utils/serviceVisuals';
+import { RevealOnScroll } from '../../components/common/RevealOnScroll';
 
 export const ServicesPage: React.FC = () => {
   const { settings } = useSiteSettings();
@@ -60,11 +61,11 @@ export const ServicesPage: React.FC = () => {
                   const accent = getStudioAccent(idx);
                   const coverImg = uniqueCovers[idx];
                 return (
-                  <article
-                    key={service._id}
-                    id={service.slug}
-                    className={`nx-card group relative flex flex-col justify-between overflow-hidden transition hover:-translate-y-1 hover:shadow-card ${accent.ringHover}`}
-                  >
+                  <RevealOnScroll key={service._id} delayMs={Math.min(idx * 55, 220)} className="h-full">
+                    <article
+                      id={service.slug}
+                      className={`nx-card nx-card-interactive group relative flex h-full flex-col justify-between overflow-hidden transition hover:-translate-y-1 hover:shadow-card ${accent.ringHover}`}
+                    >
                     <div>
                       {/* Editorial Photo Header */}
                       <div className="relative aspect-[16/9] w-full overflow-hidden bg-slate-100">
@@ -121,6 +122,7 @@ export const ServicesPage: React.FC = () => {
                       <div className={`mt-3 h-1 w-14 mx-auto rounded-full bg-gradient-to-r ${accent.borderTop}`} />
                     </div>
                   </article>
+                  </RevealOnScroll>
                 );
               });
               })()}

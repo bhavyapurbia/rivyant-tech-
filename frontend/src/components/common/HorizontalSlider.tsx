@@ -61,11 +61,11 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
       }
     >
       {/* Header row with title + circular < > arrows + View All pill */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-2.5 sm:gap-4">
         <div className="min-w-0 flex-1">
           {badge && (
             <span
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-wider ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider sm:px-3 sm:py-1 sm:text-[11px] ${
                 isSpotlight ? 'bg-white/20 text-white backdrop-blur-sm' : badgeClassName
               }`}
             >
@@ -73,7 +73,7 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
             </span>
           )}
           <h2
-            className={`mt-2 font-display text-xl font-extrabold tracking-tight sm:text-3xl ${
+            className={`mt-1.5 font-display text-lg font-extrabold tracking-tight sm:mt-2 sm:text-3xl ${
               isSpotlight ? 'text-white' : 'text-slate-900'
             }`}
           >
@@ -86,13 +86,13 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => slide('left')}
             disabled={!canLeft}
             aria-label={`Scroll ${title} left`}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition active:scale-90 sm:h-9 sm:w-9 ${
               isSpotlight
                 ? 'border-white/30 bg-white text-slate-900 shadow-soft hover:bg-blue-50 disabled:opacity-45'
                 : 'border-slate-200 bg-white text-slate-700 shadow-soft hover:border-blue-300 hover:text-blue-600 disabled:opacity-40'
@@ -105,7 +105,7 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
             onClick={() => slide('right')}
             disabled={!canRight}
             aria-label={`Scroll ${title} right`}
-            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border transition ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition active:scale-90 sm:h-9 sm:w-9 ${
               isSpotlight
                 ? 'border-white/30 bg-white text-slate-900 shadow-soft hover:bg-blue-50 disabled:opacity-45'
                 : 'border-slate-200 bg-white text-slate-700 shadow-soft hover:border-blue-300 hover:text-blue-600 disabled:opacity-40'
@@ -116,7 +116,7 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
           {viewAllTo && (
             <Link
               to={viewAllTo}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-semibold transition ${
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-xs ${
                 isSpotlight
                   ? 'bg-white text-slate-900 shadow-soft hover:bg-blue-50'
                   : 'border border-slate-200 bg-white text-slate-800 shadow-soft hover:border-blue-300 hover:text-blue-600'
@@ -133,7 +133,7 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
       <div
         ref={trackRef}
         onScroll={updateControls}
-        className="no-scrollbar mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 scroll-smooth sm:gap-5"
+        className="no-scrollbar mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 scroll-smooth sm:mt-6 sm:gap-5"
       >
         {children}
       </div>

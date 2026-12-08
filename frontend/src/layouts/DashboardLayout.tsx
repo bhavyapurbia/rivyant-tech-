@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Bell,
   Briefcase,
@@ -76,6 +76,7 @@ const LEADER_NAV: NavItem[] = [
 
 export const DashboardLayout: React.FC<{ role: 'admin' | 'leader' }> = ({ role }) => {
   const { user, logout } = useAuth();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -244,19 +245,19 @@ export const DashboardLayout: React.FC<{ role: 'admin' | 'leader' }> = ({ role }
 
       {/* Main Content Area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-4 border-b bg-brand-card/95 px-4 backdrop-blur-md sm:px-6">
-          <div className="flex flex-1 items-center gap-3">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b bg-brand-card/95 px-3 backdrop-blur-md sm:h-16 sm:gap-4 sm:px-6">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="rounded-lg border p-2 text-brand-text lg:hidden"
+              className="shrink-0 rounded-lg border p-2 text-brand-text lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
 
             {/* Global Search */}
-            <div className="relative w-full max-w-md">
+            <div className="relative min-w-0 flex-1 max-w-md">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-muted" />
               <input
                 type="search"
@@ -440,7 +441,9 @@ export const DashboardLayout: React.FC<{ role: 'admin' | 'leader' }> = ({ role }
         </header>
 
         <main className="flex-1 p-4 pb-24 sm:p-6 lg:p-8 lg:pb-8">
-          <Outlet />
+          <div key={pathname} className="nx-page-enter">
+            <Outlet />
+          </div>
         </main>
       </div>
 

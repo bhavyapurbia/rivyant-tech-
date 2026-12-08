@@ -7,7 +7,7 @@ const parseCorsOrigins = (raw?: string): string[] => {
   if (!raw) return ['http://localhost:5173'];
   return raw
     .split(',')
-    .map((item) => item.trim())
+    .map((item) => item.trim().replace(/\/+$/, ''))
     .filter(Boolean);
 };
 

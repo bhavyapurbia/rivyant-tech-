@@ -49,25 +49,25 @@ export const Logo: React.FC<LogoProps> = ({
 
   const markDims =
     size === 'sm'
-      ? 'h-8 w-8 sm:h-9 sm:w-9'
+      ? 'h-7 w-7 sm:h-9 sm:w-9'
       : size === 'lg'
         ? 'h-12 w-12'
         : 'h-10 w-10';
   const textSize =
     size === 'sm'
-      ? 'text-[15px] sm:text-lg'
+      ? 'text-sm sm:text-lg'
       : size === 'lg'
         ? 'text-2xl'
         : 'text-lg sm:text-xl';
   const taglineSize =
     size === 'sm'
-      ? 'text-[8px] sm:text-[9px]'
+      ? 'text-[7.5px] tracking-[0.1em] sm:text-[9px] sm:tracking-[0.14em]'
       : size === 'lg'
-        ? 'text-[10px]'
-        : 'text-[9px]';
+        ? 'text-[10px] tracking-[0.14em]'
+        : 'text-[9px] tracking-[0.14em]';
 
   return (
-    <div className="inline-flex items-center gap-2 select-none sm:gap-2.5">
+    <div className="inline-flex items-center gap-1.5 select-none sm:gap-2.5">
       <img
         src={customLogo || defaultIconLogo}
         alt={`${companyName} logo`}
@@ -79,7 +79,7 @@ export const Logo: React.FC<LogoProps> = ({
         </span>
         {showTagline && (
           <span
-            className={`mt-0.5 ${taglineSize} font-semibold uppercase tracking-[0.14em] text-slate-500`}
+            className={`mt-0.5 ${taglineSize} font-semibold uppercase text-slate-500`}
           >
             {tagline}
           </span>
