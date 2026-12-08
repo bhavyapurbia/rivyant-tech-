@@ -387,8 +387,8 @@ export const HomePage: React.FC = () => {
 
       {/* Team Horizontal Sliding Section */}
       {team.length > 0 && (
-        <section className="border-t border-slate-200/80 bg-white py-12 sm:py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="border-t border-slate-200/80 bg-white py-8 sm:py-14">
+          <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
             <HorizontalSlider
               badge="Leadership & Engineering"
               badgeClassName="bg-sky-50 text-sky-700"
@@ -397,7 +397,7 @@ export const HomePage: React.FC = () => {
               viewAllLabel="Full Team"
             >
               {team.map((member) => (
-                <div key={member._id} className="w-[76vw] shrink-0 snap-start sm:w-[280px] lg:w-[290px]">
+                <div key={member._id} className="w-[62vw] shrink-0 snap-start sm:w-[260px] lg:w-[280px]">
                   <TeamMemberCard member={member} compact />
                 </div>
               ))}
