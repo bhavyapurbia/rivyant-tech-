@@ -3,12 +3,21 @@ import path from 'path';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
+const PRODUCTION_FRONTEND_ORIGINS = [
+  'https://rivyant.com',
+  'https://www.rivyant.com',
+  'https://rivyant-tech-frontend.vercel.app',
+];
+
 const parseCorsOrigins = (raw?: string): string[] => {
-  if (!raw) return ['http://localhost:5173'];
-  return raw
-    .split(',')
-    .map((item) => item.trim().replace(/\/+$/, ''))
-    .filter(Boolean);
+  const configured = raw
+    ? raw
+        .split(',')
+        .map((item) => item.trim().replace(/\/+$/, ''))
+        .filter(Boolean)
+    : ['http://localhost:5173'];
+
+  return Array.from(new Set([...configured, ...PRODUCTION_FRONTEND_ORIGINS]));
 };
 
 export const env = {

@@ -221,7 +221,15 @@ export const submitContactInquiry = asyncHandler(async (req: Request, res: Respo
 });
 
 export const getPublicSitemapXml = asyncHandler(async (_req: Request, res: Response) => {
-  const baseUrl = (env.clientUrl || 'https://rivyant-tech-frontend.vercel.app').replace(/\/+$/, '');
+  const configuredClient = (env.clientUrl || '').trim().replace(/\/+$/, '');
+  const baseUrl = (
+    process.env.SITE_PUBLIC_URL ||
+    (configuredClient &&
+    !configuredClient.includes('localhost') &&
+    !configuredClient.includes('rivyant-tech-frontend.vercel.app')
+      ? configuredClient
+      : 'https://rivyant.com')
+  ).replace(/\/+$/, '');
   const publishedProjects = await Project.find({
     publicVisibility: 'public',
     'publicConfig.isPublished': true,

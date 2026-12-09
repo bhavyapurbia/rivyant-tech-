@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useSiteSettings } from '../../context/SiteSettingsContext';
 
-const SITE_ORIGIN = 'https://rivyant-tech-frontend.vercel.app';
+const SITE_ORIGIN = 'https://rivyant.com';
 
 interface RouteSeoMeta {
   title: string;

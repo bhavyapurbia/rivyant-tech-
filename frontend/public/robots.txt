@@ -9,5 +9,5 @@ Disallow: /leader-status
 Disallow: /access-denied
 Disallow: /api/
 
-Sitemap: https://rivyant-tech-frontend.vercel.app/sitemap.xml
-Sitemap: https://rivyant-tech-frontend.vercel.app/sitemap-projects.xml
+Sitemap: https://rivyant.com/sitemap.xml
+Sitemap: https://rivyant.com/sitemap-projects.xml

@@ -3,8 +3,15 @@ import axios from 'axios';
 const normalizeApiBaseUrl = (raw?: string): string => {
   const trimmed = (raw || '').trim().replace(/\/+$/, '');
   if (!trimmed) {
-    if (typeof window !== 'undefined' && window.location.hostname.endsWith('.vercel.app')) {
-      return 'https://rivyant-tech.onrender.com/api';
+    if (typeof window !== 'undefined') {
+      const host = window.location.hostname.toLowerCase();
+      if (
+        host === 'rivyant.com' ||
+        host.endsWith('.rivyant.com') ||
+        host.endsWith('.vercel.app')
+      ) {
+        return 'https://rivyant-tech.onrender.com/api';
+      }
     }
     return '/api';
   }
