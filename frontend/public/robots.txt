@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /leader
+Disallow: /member
+Disallow: /login
+Disallow: /register-leader
+Disallow: /leader-status
+Disallow: /access-denied
+Disallow: /api/
+
+Sitemap: https://rivyant-tech-frontend.vercel.app/sitemap.xml
+Sitemap: https://rivyant-tech-frontend.vercel.app/sitemap-projects.xml

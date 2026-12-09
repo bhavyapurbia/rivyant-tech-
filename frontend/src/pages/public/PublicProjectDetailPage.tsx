@@ -18,7 +18,17 @@ export const PublicProjectDetailPage: React.FC = () => {
     setNotFound(false);
     api
       .get(`/public/projects/${slug}`)
-      .then((res) => setProject(res.data.data.project))
+      .then((res) => {
+        const proj = res.data.data.project as PublicProjectDetail;
+        setProject(proj);
+        if (proj?.title) {
+          document.title = `${proj.title} — Case Study | Rivyant Tech`;
+          const desc = document.head.querySelector<HTMLMetaElement>('meta[name="description"]');
+          if (desc && proj.description) {
+            desc.setAttribute('content', proj.description.slice(0, 160));
+          }
+        }
+      })
       .catch(() => setNotFound(true))
       .finally(() => setLoading(false));
   }, [slug]);

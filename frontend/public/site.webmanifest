@@ -1,0 +1,23 @@
+{
+  "name": "Rivyant Tech — Rivyant Digital Solutions",
+  "short_name": "Rivyant Tech",
+  "description": "Best company for web development, custom software engineering, UI/UX design, and digital business growth solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/rivyant-favicon.png",
+      "sizes": "341x341",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/rivyant-logo.png",
+      "sizes": "554x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

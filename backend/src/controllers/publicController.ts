@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { env } from '../config/env';
 import { Service } from '../models/Service';
 import { PricingPlan } from '../models/PricingPlan';
 import { Testimonial } from '../models/Testimonial';
@@ -217,4 +218,57 @@ export const submitContactInquiry = asyncHandler(async (req: Request, res: Respo
     message: 'Thank you for reaching out! Our team has received your inquiry and will respond shortly.',
     data: { inquiryId: inquiry._id },
   });
+});
+
+export const getPublicSitemapXml = asyncHandler(async (_req: Request, res: Response) => {
+  const baseUrl = (env.clientUrl || 'https://rivyant-tech-frontend.vercel.app').replace(/\/+$/, '');
+  const publishedProjects = await Project.find({
+    publicVisibility: 'public',
+    'publicConfig.isPublished': true,
+    isArchived: false,
+  })
+    .select('slug updatedAt')
+    .sort({ updatedAt: -1 });
+
+  const staticPaths = [
+    { path: '/', priority: '1.0', changefreq: 'weekly' },
+    { path: '/services', priority: '0.9', changefreq: 'weekly' },
+    { path: '/projects', priority: '0.9', changefreq: 'weekly' },
+    { path: '/team', priority: '0.8', changefreq: 'monthly' },
+    { path: '/plans', priority: '0.8', changefreq: 'monthly' },
+    { path: '/about', priority: '0.7', changefreq: 'monthly' },
+    { path: '/contact', priority: '0.8', changefreq: 'monthly' },
+    { path: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
+    { path: '/terms', priority: '0.3', changefreq: 'yearly' },
+  ];
+
+  const today = new Date().toISOString().split('T')[0];
+
+  const urls = [
+    ...staticPaths.map(
+      (item) => `  <url>
+    <loc>${escapeHtml(`${baseUrl}${item.path}`)}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${item.changefreq}</changefreq>
+    <priority>${item.priority}</priority>
+  </url>`
+    ),
+    ...publishedProjects
+      .filter((p) => Boolean(p.slug))
+      .map((p) => {
+        const lastmod = p.updatedAt ? new Date(p.updatedAt).toISOString().split('T')[0] : today;
+        return `  <url>
+    <loc>${escapeHtml(`${baseUrl}/projects/${encodeURIComponent(p.slug)}`)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>`;
+      }),
+  ];
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+
+  res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(xml);
 });

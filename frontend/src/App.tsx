@@ -8,6 +8,7 @@ import { ProtectedRoute } from './routes/ProtectedRoute';
 import { ScrollToTop } from './components/common/ScrollToTop';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { ClickRippleLayer } from './components/common/ClickRippleLayer';
+import { SeoManager } from './components/common/SeoManager';
 
 import { PublicLayout } from './layouts/PublicLayout';
 
@@ -133,6 +134,7 @@ export const App: React.FC = () => {
           <ToastProvider>
             <AuthProvider>
               <BrowserRouter>
+                <SeoManager />
                 <ScrollToTop />
                 <Suspense fallback={<PageLoader />}>
                   <Routes>

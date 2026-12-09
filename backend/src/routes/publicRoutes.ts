@@ -6,6 +6,7 @@ import {
   getPublicProjects,
   getPublicServices,
   getPublicSettings,
+  getPublicSitemapXml,
   getPublicTeam,
   getPublicTestimonials,
   submitContactInquiry,
@@ -17,6 +18,7 @@ import { contactInquirySchema } from '../validators/publicValidators';
 const router = Router();
 
 router.get('/home', getPublicHomeData);
+router.get('/sitemap.xml', getPublicSitemapXml);
 router.get('/settings', getPublicSettings);
 router.get('/services', getPublicServices);
 router.get('/plans', getPublicPlans);
