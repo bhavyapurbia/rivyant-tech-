@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { ScrollProgressBar } from '../components/common/ScrollProgressBar';
 import { BackToTopButton } from '../components/common/BackToTopButton';
+import { FloatingEdgeDocks } from '../components/common/FloatingEdgeDocks';
 import {
   ArrowRight,
   Briefcase,
@@ -24,6 +25,7 @@ import {
 import { Logo } from '../components/common/Logo';
 import { MobileBottomNav, MobileNavTab } from '../components/common/MobileBottomNav';
 import { SocialAppIcons } from '../components/common/SocialAppIcons';
+import { ThemeToggle } from '../components/common/ThemeToggle';
 import { useSiteSettings } from '../context/SiteSettingsContext';
 import { getTelHref, getWhatsappChatHref, getWhatsappCommunityHref } from '../utils/contactLinks';
 import { getStudioAccent } from '../utils/studioAccents';
@@ -234,6 +236,7 @@ export const PublicLayout: React.FC = () => {
               </div>
               <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                 <SocialAppIcons />
+                <ThemeToggle showLabel />
               </div>
               <a
                 href={communityHref}
@@ -254,8 +257,8 @@ export const PublicLayout: React.FC = () => {
         </div>
       </main>
 
-      <footer className="relative border-t border-slate-200 bg-white">
-        <div className="h-0.5 w-full bg-gradient-to-r from-[#2563EB]/70 via-[#7C3AED]/70 to-[#10B981]/70" />
+      <footer className="relative border-t border-slate-200 bg-slate-50/70">
+        <div className="h-1 w-full bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#10B981]" />
 
         {/* Mobile & Tablet Opening (Accordion) Footer */}
         <div className="mx-auto max-w-2xl px-4 py-7 lg:hidden">
@@ -571,6 +574,8 @@ export const PublicLayout: React.FC = () => {
         </div>
       </footer>
 
+      <FloatingEdgeDocks />
+      <ThemeToggle floating />
       <BackToTopButton />
 
       {/* Fixed Phone-Style Bottom Navigation Bar */}

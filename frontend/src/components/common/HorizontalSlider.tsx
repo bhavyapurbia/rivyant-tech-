@@ -9,7 +9,7 @@ interface HorizontalSliderProps {
   subtitle?: string;
   viewAllTo?: string;
   viewAllLabel?: string;
-  variant?: 'default' | 'spotlight';
+  variant?: 'default' | 'spotlight' | 'obsidian';
   children: React.ReactNode;
 }
 
@@ -51,6 +51,8 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
   };
 
   const isSpotlight = variant === 'spotlight';
+  const isObsidian = variant === 'obsidian';
+  const isDarkSurface = isSpotlight || isObsidian;
 
   return (
     <div
@@ -66,7 +68,11 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
           {badge && (
             <span
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider sm:px-3 sm:py-1 sm:text-[11px] ${
-                isSpotlight ? 'bg-white/20 text-white backdrop-blur-sm' : badgeClassName
+                isObsidian
+                  ? 'border border-white/15 bg-white/5 text-slate-200'
+                  : isSpotlight
+                    ? 'bg-white/20 text-white backdrop-blur-sm'
+                    : badgeClassName
               }`}
             >
               {badge}
@@ -74,13 +80,21 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
           )}
           <h2
             className={`mt-1.5 font-display text-lg font-extrabold tracking-tight sm:mt-2 sm:text-3xl ${
-              isSpotlight ? 'text-white' : 'text-slate-900'
+              isDarkSurface ? 'text-white' : 'text-slate-900'
             }`}
           >
             {title}
           </h2>
           {subtitle && (
-            <p className={`mt-1 text-xs sm:text-sm ${isSpotlight ? 'text-blue-100' : 'text-slate-600'}`}>
+            <p
+              className={`mt-1 text-xs sm:text-sm ${
+                isObsidian
+                  ? 'text-slate-400'
+                  : isSpotlight
+                    ? 'text-blue-100'
+                    : 'text-slate-600'
+              }`}
+            >
               {subtitle}
             </p>
           )}
@@ -93,9 +107,11 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
             disabled={!canLeft}
             aria-label={`Scroll ${title} left`}
             className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition active:scale-90 sm:h-9 sm:w-9 ${
-              isSpotlight
-                ? 'border-white/30 bg-white text-slate-900 shadow-soft hover:bg-blue-50 disabled:opacity-45'
-                : 'border-slate-200 bg-white text-slate-700 shadow-soft hover:border-blue-300 hover:text-blue-600 disabled:opacity-40'
+              isObsidian
+                ? 'border-white/15 bg-white/5 text-white hover:border-white/30 hover:bg-white/10 disabled:opacity-35'
+                : isSpotlight
+                  ? 'border-white/30 bg-white text-slate-900 shadow-soft hover:bg-blue-50 disabled:opacity-45'
+                  : 'border-slate-200 bg-white text-slate-700 shadow-soft hover:border-blue-300 hover:text-blue-600 disabled:opacity-40'
             }`}
           >
             <ChevronLeft className="h-4 w-4" />
@@ -106,9 +122,11 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
             disabled={!canRight}
             aria-label={`Scroll ${title} right`}
             className={`inline-flex h-8 w-8 items-center justify-center rounded-full border transition active:scale-90 sm:h-9 sm:w-9 ${
-              isSpotlight
-                ? 'border-white/30 bg-white text-slate-900 shadow-soft hover:bg-blue-50 disabled:opacity-45'
-                : 'border-slate-200 bg-white text-slate-700 shadow-soft hover:border-blue-300 hover:text-blue-600 disabled:opacity-40'
+              isObsidian
+                ? 'border-white/15 bg-white/5 text-white hover:border-white/30 hover:bg-white/10 disabled:opacity-35'
+                : isSpotlight
+                  ? 'border-white/30 bg-white text-slate-900 shadow-soft hover:bg-blue-50 disabled:opacity-45'
+                  : 'border-slate-200 bg-white text-slate-700 shadow-soft hover:border-blue-300 hover:text-blue-600 disabled:opacity-40'
             }`}
           >
             <ChevronRight className="h-4 w-4" />
@@ -117,9 +135,11 @@ export const HorizontalSlider: React.FC<HorizontalSliderProps> = ({
             <Link
               to={viewAllTo}
               className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-semibold transition sm:gap-1.5 sm:px-3.5 sm:py-2 sm:text-xs ${
-                isSpotlight
-                  ? 'bg-white text-slate-900 shadow-soft hover:bg-blue-50'
-                  : 'border border-slate-200 bg-white text-slate-800 shadow-soft hover:border-blue-300 hover:text-blue-600'
+                isObsidian
+                  ? 'border border-white/15 bg-white/5 text-white hover:border-white/30 hover:bg-white/10'
+                  : isSpotlight
+                    ? 'bg-white text-slate-900 shadow-soft hover:bg-blue-50'
+                    : 'border border-slate-200 bg-white text-slate-800 shadow-soft hover:border-blue-300 hover:text-blue-600'
               }`}
             >
               <span>{viewAllLabel}</span>

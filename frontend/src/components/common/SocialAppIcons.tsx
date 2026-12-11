@@ -38,7 +38,7 @@ export const SocialAppIcons: React.FC<SocialAppIconsProps> = ({
         rel="noreferrer"
         aria-label="WhatsApp"
         title="WhatsApp"
-        className={`inline-flex ${boxClass} items-center justify-center border border-emerald-200 bg-emerald-50 text-emerald-700 shadow-soft transition hover:bg-emerald-100`}
+        className={`inline-flex ${boxClass} items-center justify-center border border-emerald-200 bg-emerald-50 text-emerald-700 shadow-soft transition hover:bg-emerald-100 dark:border-emerald-800/70 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60`}
       >
         <MessageCircle className={iconClass} />
       </a>
@@ -49,7 +49,7 @@ export const SocialAppIcons: React.FC<SocialAppIconsProps> = ({
         rel="noreferrer"
         aria-label="Instagram"
         title="Instagram"
-        className={`inline-flex ${boxClass} items-center justify-center border border-rose-200 bg-rose-50 text-rose-600 shadow-soft transition hover:bg-rose-100`}
+        className={`inline-flex ${boxClass} items-center justify-center border border-rose-200 bg-rose-50 text-rose-600 shadow-soft transition hover:bg-rose-100 dark:border-rose-800/70 dark:bg-rose-950/60 dark:text-rose-300 dark:hover:bg-rose-900/60`}
       >
         <Instagram className={iconClass} />
       </a>
@@ -61,7 +61,7 @@ export const SocialAppIcons: React.FC<SocialAppIconsProps> = ({
           rel="noreferrer"
           aria-label="LinkedIn"
           title="LinkedIn"
-          className={`inline-flex ${boxClass} items-center justify-center border border-slate-200 bg-white text-slate-600 shadow-soft transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600`}
+          className={`inline-flex ${boxClass} items-center justify-center border border-slate-200 bg-white text-slate-600 shadow-soft transition hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-blue-300 dark:hover:border-blue-500 dark:hover:bg-slate-700`}
         >
           <Linkedin className={iconClass} />
         </a>

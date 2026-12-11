@@ -39,7 +39,7 @@ export const BackToTopButton: React.FC = () => {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Scroll back to top"
       title="Back to top"
-      className={`fixed bottom-20 right-3.5 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-[#2563EB] shadow-firm backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:bg-blue-50 active:scale-90 lg:bottom-6 lg:right-6 ${
+      className={`fixed bottom-20 right-3.5 z-30 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#2563EB] shadow-firm backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:bg-blue-50 active:scale-90 dark:bg-slate-900/95 dark:text-sky-300 dark:hover:bg-slate-800 lg:bottom-6 lg:right-6 lg:h-11 lg:w-11 ${
         visible ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >

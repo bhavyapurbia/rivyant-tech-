@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { api } from '../../services/api';
 import { PricingPlan } from '../../types';
-import { Badge } from '../../components/common/Badge';
 import { SkeletonCard } from '../../components/common/Skeleton';
 import { RevealOnScroll } from '../../components/common/RevealOnScroll';
 
@@ -44,7 +43,7 @@ export const PlansPage: React.FC = () => {
             ))}
           </div>
         ) : plans.length === 0 ? (
-          <div className="nx-card mx-auto max-w-2xl bg-gradient-to-br from-white via-blue-50/40 to-violet-50/40 p-8 text-center">
+          <div className="nx-card mx-auto max-w-2xl bg-gradient-to-br from-white via-blue-50/40 to-violet-50/40 p-8 text-center dark:from-slate-900 dark:via-slate-900 dark:to-indigo-950/60">
             <h2 className="font-display text-lg font-bold text-slate-900">Custom Scope & Pricing</h2>
             <p className="mt-2 text-sm text-slate-600">
               Contact our team to receive a tailored proposal and milestone breakdown for your project.
@@ -55,48 +54,91 @@ export const PlansPage: React.FC = () => {
             {plans.map((plan, idx) => (
               <RevealOnScroll key={plan._id} delayMs={Math.min(idx * 70, 210)} className="h-full">
                 <div
-                  className={`nx-card nx-card-interactive relative flex h-full flex-col overflow-hidden p-5 sm:p-8 ${
-                    plan.isFeatured ? 'border-blue-500 ring-2 ring-blue-100 shadow-firm' : ''
+                  className={`nx-card nx-card-interactive relative flex h-full flex-col overflow-hidden p-5 transition duration-300 hover:-translate-y-1 sm:p-7 ${
+                    plan.isFeatured
+                      ? 'border-blue-400/90 ring-4 ring-blue-500/10 shadow-[0_24px_50px_-16px_rgba(37,99,235,0.2)]'
+                      : 'border-slate-200/90 shadow-[0_12px_34px_-14px_rgba(15,23,42,0.08)]'
                   }`}
                 >
-                {plan.isFeatured && (
-                  <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#10B981]" />
-                )}
-                <div className="flex items-center justify-between">
-                  <h2 className="font-display text-xl font-bold text-slate-900">{plan.name}</h2>
-                  {plan.isFeatured && <Badge variant="blue">Featured</Badge>}
-                </div>
-                <p className="mt-1.5 text-sm text-slate-600">{plan.subtitle}</p>
-                <div className="mt-6 flex items-baseline gap-2">
-                  <span className="font-display text-3xl font-extrabold text-slate-900">{plan.priceLabel}</span>
-                  {plan.billingCycle && (
-                    <span className="text-xs text-slate-500">{plan.billingCycle}</span>
+                  <div
+                    className={`absolute inset-x-0 top-0 h-1 ${
+                      plan.isFeatured
+                        ? 'bg-gradient-to-r from-[#2563EB] to-[#4F46E5]'
+                        : 'bg-slate-200/90 dark:bg-slate-700'
+                    }`}
+                  />
+
+                  <div
+                    className={`mt-1 rounded-2xl border p-4 ${
+                      plan.isFeatured
+                        ? 'border-blue-200/80 bg-gradient-to-br from-blue-50/90 via-indigo-50/50 to-sky-50/80 dark:border-blue-800/50 dark:from-blue-950/60 dark:via-indigo-950/40 dark:to-slate-900'
+                        : 'border-slate-200/75 bg-slate-50/85 dark:border-slate-800 dark:bg-slate-900/75'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <span
+                          className={`text-[10px] font-bold uppercase tracking-[0.14em] ${
+                            plan.isFeatured ? 'text-[#2563EB]' : 'text-slate-500'
+                          }`}
+                        >
+                          {plan.isFeatured ? 'Most Popular' : 'Growth Package'}
+                        </span>
+                        <h2 className="mt-0.5 truncate font-display text-lg font-extrabold text-slate-900 sm:text-xl">
+                          {plan.name}
+                        </h2>
+                      </div>
+                      {plan.isFeatured && (
+                        <span className="shrink-0 rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-soft">
+                          Popular
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="mt-1 text-xs leading-relaxed text-slate-600">{plan.subtitle}</p>
+
+                    <div className="mt-4 flex items-baseline gap-2 border-t border-slate-200/80 pt-3">
+                      <span className="font-display text-3xl font-extrabold tracking-tight text-slate-900">
+                        {plan.priceLabel}
+                      </span>
+                      {plan.billingCycle && (
+                        <span className="text-xs font-medium text-slate-500">{plan.billingCycle}</span>
+                      )}
+                    </div>
+                  </div>
+
+                  {plan.description && (
+                    <p className="mt-4 px-0.5 text-xs leading-relaxed text-slate-600">{plan.description}</p>
                   )}
+
+                  <ul className="mt-5 flex-1 space-y-2.5 px-0.5">
+                    {plan.features.map((feat, fIdx) => (
+                      <li key={fIdx} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70">
+                          <Check className="h-2.5 w-2.5" />
+                        </span>
+                        <span>{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link
+                    to={`/contact?service=${encodeURIComponent(plan.name + ' Plan')}`}
+                    className={`mt-7 w-full !rounded-full ${
+                      plan.isFeatured ? 'nx-btn-primary' : 'nx-btn-secondary hover:!border-blue-400 hover:!bg-blue-50/70'
+                    }`}
+                  >
+                    <span>{plan.ctaText || 'Get Started'}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
                 </div>
-                {plan.description && (
-                  <p className="mt-3 text-xs leading-relaxed text-slate-600">{plan.description}</p>
-                )}
-                <ul className="mt-6 flex-1 space-y-3 border-t border-slate-100 pt-6">
-                  {plan.features.map((feat, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-600">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                      <span>{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to={`/contact?service=${encodeURIComponent(plan.name + ' Plan')}`}
-                  className={`mt-8 w-full ${plan.isFeatured ? 'nx-btn-primary' : 'nx-btn-secondary'}`}
-                >
-                  {plan.ctaText || 'Get Started'}
-                </Link>
-              </div>
               </RevealOnScroll>
             ))}
           </div>
         )}
 
-        <RevealOnScroll className="nx-card mt-8 flex flex-col items-start justify-between gap-4 border-blue-100 bg-gradient-to-r from-blue-50/70 via-white to-violet-50/60 p-5 sm:mt-12 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+        <RevealOnScroll className="nx-card relative mt-8 flex flex-col items-start justify-between gap-4 overflow-hidden border-slate-200/90 p-5 sm:mt-12 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#10B981]" />
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900">Need a Custom Quote?</h3>
             <p className="mt-1 text-sm text-slate-600">

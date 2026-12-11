@@ -83,7 +83,17 @@ export const ContactFormSection: React.FC<{ services?: Service[]; defaultService
   }
 
   return (
-    <form onSubmit={handleSubmit} className="nx-card space-y-4 p-6 sm:p-8">
+    <form onSubmit={handleSubmit} className="nx-card relative space-y-4 overflow-hidden p-5 sm:p-8">
+      <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#10B981]" />
+      <div className="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
+        <div>
+          <h3 className="font-display text-base font-bold text-slate-900 sm:text-lg">Send Us a Message</h3>
+          <p className="text-xs text-slate-500">Quick response within 24 hours from our engineering leads.</p>
+        </div>
+        <span className="hidden rounded-full bg-blue-50 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-700 sm:inline-flex">
+          Free Consultation
+        </span>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label className="mb-1.5 block text-xs font-medium text-brand-text">Full Name *</label>
@@ -116,7 +126,7 @@ export const ContactFormSection: React.FC<{ services?: Service[]; defaultService
             type="tel"
             value={form.phone}
             onChange={(e) => setForm({ ...form, phone: e.target.value })}
-            placeholder="+1 (555) 000-0000"
+            placeholder="+91 98765 43210"
             className="nx-input"
           />
         </div>

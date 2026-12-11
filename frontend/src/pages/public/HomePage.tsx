@@ -109,16 +109,16 @@ export const HomePage: React.FC = () => {
       {/* Horizontal Quick Service Chips Bar (Swipeable Right-to-Left like reference) */}
       {services.length > 0 && (
         <div className="border-b border-slate-200/80 bg-white">
-          <div className="no-scrollbar mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-3.5 py-2 sm:gap-2.5 sm:px-6 sm:py-3 lg:px-8">
+          <div className="no-scrollbar mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-3.5 py-2.5 sm:gap-2.5 sm:px-6 sm:py-3 lg:px-8">
             {services.map((service, idx) => {
               const accent = getStudioAccent(idx);
               return (
                 <Link
                   key={service._id}
                   to={`/services#${service.slug}`}
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700 shadow-soft transition hover:border-blue-300 hover:text-blue-600 sm:gap-2 sm:px-3.5 sm:py-2 sm:text-xs"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200/90 bg-slate-50/80 px-3 py-1.5 text-[11px] font-semibold text-slate-700 shadow-soft transition duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:bg-white hover:text-blue-600 hover:shadow-card sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs"
                 >
-                  <span className={`flex h-5 w-5 items-center justify-center rounded-lg sm:h-6 sm:w-6 ${accent.iconBg} ${accent.iconText}`}>
+                  <span className={`flex h-5 w-5 items-center justify-center rounded-full sm:h-6 sm:w-6 ${accent.iconBg} ${accent.iconText}`}>
                     <ServiceIcon name={service.iconName} className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
                   </span>
                   <span className="whitespace-nowrap">{service.title}</span>
@@ -139,9 +139,12 @@ export const HomePage: React.FC = () => {
           <div className="lg:col-span-7">
             <div
               style={{ animationDelay: '40ms' }}
-              className="nx-hero-stagger inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-semibold text-slate-700 shadow-soft sm:gap-2 sm:px-3.5 sm:py-1.5 sm:text-xs"
+              className="nx-hero-stagger inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-white/95 px-3 py-1 text-[11px] font-semibold text-slate-700 shadow-soft ring-1 ring-slate-200/50 sm:px-3.5 sm:py-1.5 sm:text-xs"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 sm:h-2 sm:w-2" />
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
               <span className="text-[#2563EB]">{settings?.tagline || 'Technology & Digital Solutions Firm'}</span>
             </div>
 
@@ -207,16 +210,16 @@ export const HomePage: React.FC = () => {
 
           {/* Hero Showcase Frame */}
           <div style={{ animationDelay: '160ms' }} className="nx-hero-stagger lg:col-span-5">
-            <div className="nx-float-slow relative rounded-2xl bg-gradient-to-br from-blue-100 via-violet-100 to-emerald-100 p-1.5 shadow-firm sm:rounded-3xl sm:p-2">
-              <div className="overflow-hidden rounded-xl border border-white/80 bg-white sm:rounded-2xl">
-                <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/70 px-3 py-1.5 sm:px-4 sm:py-2">
+            <div className="nx-float-slow relative rounded-2xl border border-blue-200/60 bg-gradient-to-br from-blue-100/90 via-violet-100/80 to-emerald-100/80 p-1.5 shadow-[0_24px_54px_-16px_rgba(37,99,235,0.22)] dark:border-slate-800 dark:from-blue-950/60 dark:via-violet-950/50 dark:to-emerald-950/50 sm:rounded-3xl sm:p-2.5">
+              <div className="overflow-hidden rounded-xl border border-white/90 bg-white shadow-soft sm:rounded-2xl">
+                <div className="flex items-center justify-between border-b border-slate-100 bg-slate-50/90 px-3 py-1.5 sm:px-4 sm:py-2">
                   <div className="flex items-center gap-1.5">
                     <span className="h-2 w-2 rounded-full bg-rose-400 sm:h-2.5 sm:w-2.5" />
                     <span className="h-2 w-2 rounded-full bg-amber-400 sm:h-2.5 sm:w-2.5" />
                     <span className="h-2 w-2 rounded-full bg-emerald-400 sm:h-2.5 sm:w-2.5" />
                   </div>
-                  <span className="text-[10px] font-medium text-slate-500 sm:text-[11px]">
-                    {companyName.toLowerCase()}.studio
+                  <span className="rounded-full border border-slate-200/80 bg-white px-2.5 py-0.5 text-[10px] font-semibold text-slate-600 shadow-2xs sm:text-[11px]">
+                    rivyant.com
                   </span>
                 </div>
                 <img
@@ -226,11 +229,11 @@ export const HomePage: React.FC = () => {
                 />
               </div>
 
-              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-white/95 px-3 py-1.5 text-[11px] shadow-soft sm:mt-2 sm:rounded-2xl sm:px-4 sm:py-2 sm:text-xs">
+              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/80 bg-white/95 px-3 py-1.5 text-[11px] shadow-soft backdrop-blur-sm sm:mt-2 sm:rounded-2xl sm:px-4 sm:py-2 sm:text-xs">
                 <span className="inline-flex items-center gap-1.5 font-semibold text-slate-800">
                   <Sparkles className="h-3.5 w-3.5 text-violet-600" /> Production-Ready Engineering
                 </span>
-                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 sm:px-2.5 sm:text-[11px]">
+                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 ring-1 ring-emerald-200/60 sm:px-2.5 sm:text-[11px]">
                   Verified Delivery
                 </span>
               </div>
@@ -240,7 +243,7 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* Firm Engineering Pillars Sliding Strip */}
-      <section className="border-b border-slate-200/80 bg-white py-3.5 sm:py-5">
+      <section className="border-b border-slate-200/80 bg-slate-50/70 py-4 sm:py-6">
         <RevealOnScroll>
           <div className="no-scrollbar mx-auto flex max-w-7xl snap-x snap-mandatory gap-2.5 overflow-x-auto px-3.5 sm:gap-3 sm:px-6 lg:grid lg:grid-cols-4 lg:gap-4 lg:px-8">
             {FIRM_PILLARS.map((pillar) => {
@@ -248,7 +251,7 @@ export const HomePage: React.FC = () => {
               return (
                 <div
                   key={pillar.label}
-                  className="flex w-[225px] shrink-0 snap-start items-center gap-3 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2.5 transition duration-200 hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-soft sm:w-[260px] sm:gap-3.5 sm:rounded-2xl sm:px-4 sm:py-3 lg:w-auto"
+                  className="nx-card nx-card-interactive flex w-[228px] shrink-0 snap-start items-center gap-3 px-3.5 py-3 sm:w-[260px] sm:gap-3.5 sm:px-4 sm:py-3.5 lg:w-auto"
                 >
                   <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ring-1 sm:h-10 sm:w-10 ${pillar.bg}`}>
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
@@ -314,63 +317,106 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      {/* Plans Horizontal Sliding Section */}
-      <section className="border-t border-slate-200/80 bg-white py-8 sm:py-14">
-        <RevealOnScroll className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+      {/* Plans Horizontal Sliding Section (Refined Light Editorial Showcase) */}
+      <section className="relative overflow-hidden border-t border-slate-200/80 bg-gradient-to-b from-slate-50/90 via-white to-slate-50/60 py-10 dark:from-[#0b1120] dark:via-[#0b1120] dark:to-[#0f172a] sm:py-16">
+        <div className="pointer-events-none absolute left-1/2 top-0 h-56 w-[560px] -translate-x-1/2 rounded-full bg-blue-100/50 blur-3xl" />
+        <RevealOnScroll className="relative mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
           <HorizontalSlider
-            badge="Flexible Engagements"
-            badgeClassName="bg-indigo-50 text-indigo-700"
+            badge="Transparent Pricing"
+            badgeClassName="border border-blue-200/80 bg-blue-50/90 text-[#2563EB]"
             title="Plans Built for Every Stage"
-            subtitle="Slide across engagement packages or request a tailored custom quote."
+            subtitle="Clear starting packages engineered for startups, growing brands, and enterprise teams."
             viewAllTo="/plans"
-            viewAllLabel="View Plans"
+            viewAllLabel="All Plans"
           >
             {plans.length > 0 ? (
               plans.map((plan) => (
                 <div
                   key={plan._id}
-                  className={`nx-card relative flex w-[78vw] shrink-0 snap-start flex-col overflow-hidden p-5 sm:w-[340px] sm:p-7 lg:w-[360px] ${
-                    plan.isFeatured ? 'border-blue-500 ring-2 ring-blue-100 shadow-firm' : ''
+                  className={`nx-card nx-card-interactive relative flex w-[78vw] shrink-0 snap-start flex-col overflow-hidden p-5 transition duration-300 hover:-translate-y-1 sm:w-[340px] sm:p-6 lg:w-[360px] ${
+                    plan.isFeatured
+                      ? 'border-blue-400/90 ring-4 ring-blue-500/10 shadow-[0_24px_50px_-16px_rgba(37,99,235,0.2)]'
+                      : 'border-slate-200/90 shadow-[0_12px_34px_-14px_rgba(15,23,42,0.08)]'
                   }`}
                 >
-                  {plan.isFeatured && (
-                    <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#10B981]" />
-                  )}
-                  <div className="flex items-center justify-between">
-                    <h3 className="font-display text-lg font-bold text-slate-900">{plan.name}</h3>
-                    {plan.isFeatured && <Badge variant="blue">Most Popular</Badge>}
+                  <div
+                    className={`absolute inset-x-0 top-0 h-1 ${
+                      plan.isFeatured
+                        ? 'bg-gradient-to-r from-[#2563EB] to-[#4F46E5]'
+                        : 'bg-slate-200/90 dark:bg-slate-700'
+                    }`}
+                  />
+
+                  {/* Crisp Framed Pricing Header */}
+                  <div
+                    className={`mt-1 rounded-2xl border p-4 ${
+                      plan.isFeatured
+                        ? 'border-blue-200/80 bg-gradient-to-br from-blue-50/90 via-indigo-50/50 to-sky-50/80 dark:border-blue-800/50 dark:from-blue-950/60 dark:via-indigo-950/40 dark:to-slate-900'
+                        : 'border-slate-200/75 bg-slate-50/85 dark:border-slate-800 dark:bg-slate-900/75'
+                    }`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <span
+                          className={`text-[10px] font-bold uppercase tracking-[0.14em] ${
+                            plan.isFeatured ? 'text-[#2563EB]' : 'text-slate-500'
+                          }`}
+                        >
+                          {plan.isFeatured ? 'Most Popular' : 'Growth Package'}
+                        </span>
+                        <h3 className="mt-0.5 truncate font-display text-lg font-extrabold text-slate-900">
+                          {plan.name}
+                        </h3>
+                      </div>
+                      {plan.isFeatured && (
+                        <span className="shrink-0 rounded-full bg-[#2563EB] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white shadow-soft">
+                          Popular
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="mt-1 line-clamp-2 text-xs text-slate-600">{plan.subtitle}</p>
+
+                    <div className="mt-4 flex items-baseline gap-2 border-t border-slate-200/80 pt-3">
+                      <span className="font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                        {plan.priceLabel}
+                      </span>
+                      {plan.billingCycle && (
+                        <span className="text-xs font-medium text-slate-500">{plan.billingCycle}</span>
+                      )}
+                    </div>
                   </div>
-                  <p className="mt-1.5 text-xs text-slate-600">{plan.subtitle}</p>
-                  <div className="mt-5 flex items-baseline gap-2">
-                    <span className="font-display text-3xl font-extrabold text-slate-900">{plan.priceLabel}</span>
-                    {plan.billingCycle && (
-                      <span className="text-xs text-slate-500">{plan.billingCycle}</span>
-                    )}
-                  </div>
-                  <ul className="mt-5 flex-1 space-y-2.5">
+
+                  <ul className="mt-5 flex-1 space-y-2.5 px-0.5">
                     {plan.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-600">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
-                        <span>{feat}</span>
+                      <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-700">
+                        <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 ring-1 ring-emerald-200/70">
+                          <Check className="h-2.5 w-2.5" />
+                        </span>
+                        <span className="leading-snug">{feat}</span>
                       </li>
                     ))}
                   </ul>
+
                   <a
                     href="#contact"
-                    className={`mt-6 w-full ${plan.isFeatured ? 'nx-btn-primary' : 'nx-btn-secondary'}`}
+                    className={`mt-6 w-full !rounded-full ${
+                      plan.isFeatured ? 'nx-btn-primary' : 'nx-btn-secondary hover:!border-blue-400 hover:!bg-blue-50/70'
+                    }`}
                   >
-                    {plan.ctaText || 'Get Started'}
+                    <span>{plan.ctaText || 'Get Started'}</span>
+                    <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>
               ))
             ) : (
-              <div className="nx-card w-full bg-gradient-to-br from-white via-blue-50/40 to-violet-50/40 p-7 text-center">
+              <div className="nx-card w-full bg-slate-50/80 p-7 text-center">
                 <h3 className="font-display text-base font-bold text-slate-900">Tailored Project Proposals</h3>
                 <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600">
                   Every solution is scoped around your exact requirements, timeline, and engineering goals.
                 </p>
-                <a href="#contact" className="nx-btn-primary mt-5">
-                  Request a Custom Quote
+                <a href="#contact" className="nx-btn-primary mt-5 !rounded-full">
+                  Request a Custom Quote <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
             )}
@@ -444,7 +490,7 @@ export const HomePage: React.FC = () => {
                 return (
                   <div
                     key={t._id}
-                    className="nx-card relative flex w-[78vw] shrink-0 snap-start flex-col justify-between overflow-hidden p-5 sm:w-[340px] sm:p-6"
+                    className="nx-card nx-card-interactive relative flex w-[78vw] shrink-0 snap-start flex-col justify-between overflow-hidden p-5 sm:w-[340px] sm:p-6"
                   >
                     <div className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${accent.borderTop}`} />
                     <div>
@@ -455,10 +501,15 @@ export const HomePage: React.FC = () => {
                       </div>
                       <p className="mt-4 text-sm leading-relaxed text-slate-800">“{t.quote}”</p>
                     </div>
-                    <div className="mt-6 border-t border-slate-100 pt-4">
-                      <div className="text-sm font-bold text-slate-900">{t.authorName}</div>
-                      <div className="text-xs text-slate-500">
-                        {t.authorRole} · {t.company}
+                    <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4">
+                      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold ${accent.iconBg} ${accent.iconText}`}>
+                        {t.authorName ? t.authorName.charAt(0).toUpperCase() : 'R'}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="truncate text-sm font-bold text-slate-900">{t.authorName}</div>
+                        <div className="truncate text-xs text-slate-500">
+                          {t.authorRole} · {t.company}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -473,42 +524,49 @@ export const HomePage: React.FC = () => {
       <section id="contact" className="border-t border-slate-200/80 bg-white py-8 sm:py-14">
         <RevealOnScroll className="mx-auto grid max-w-7xl gap-6 px-3.5 sm:gap-10 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <div className="h-full rounded-2xl border border-blue-100 bg-gradient-to-br from-blue-50/70 via-white to-violet-50/60 p-5 sm:p-8">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700 shadow-soft">
-                Start a Conversation
-              </span>
-              <h2 className="mt-4 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
-                Ready to Build Your Next Digital Product?
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                Share your goals, timeline, and preferred service. Our engineering leadership team reviews every inquiry and responds promptly with next steps.
-              </p>
-              <div className="mt-6 space-y-3 text-sm text-slate-700">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
+            <div className="nx-card relative flex h-full flex-col overflow-hidden p-5 sm:p-8">
+              <div className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#10B981]" />
+              <div className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-blue-50 blur-2xl dark:bg-blue-900/20" />
+
+              <div className="relative">
+                <span className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-blue-700 shadow-soft">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  Start a Conversation
+                </span>
+                <h2 className="mt-4 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+                  Ready to Build Your Next <span className="nx-gradient-text">Digital Product?</span>
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                  Share your goals, timeline, and preferred service. Our engineering leadership team reviews every inquiry and responds promptly with next steps.
+                </p>
+              </div>
+
+              <div className="relative mt-6 space-y-2.5 text-sm text-slate-700">
+                <div className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/85 px-3.5 py-2.5 shadow-2xs transition hover:border-emerald-200">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700">
+                    <CheckCircle2 className="h-4 w-4" />
                   </span>
-                  <span>Direct consultation with engineering leads</span>
+                  <span className="font-medium">Direct consultation with engineering leads</span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100 text-blue-700">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
+                <div className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/85 px-3.5 py-2.5 shadow-2xs transition hover:border-blue-200">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-700">
+                    <CheckCircle2 className="h-4 w-4" />
                   </span>
-                  <span>Clear scope & milestone breakdown</span>
+                  <span className="font-medium">Clear scope & milestone breakdown</span>
                 </div>
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-violet-100 text-violet-700">
-                    <CheckCircle2 className="h-3.5 w-3.5" />
+                <div className="flex items-center gap-3 rounded-xl border border-slate-200/80 bg-slate-50/85 px-3.5 py-2.5 shadow-2xs transition hover:border-violet-200">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-700">
+                    <CheckCircle2 className="h-4 w-4" />
                   </span>
-                  <span>NDA-ready confidential project handling</span>
+                  <span className="font-medium">NDA-ready confidential project handling</span>
                 </div>
               </div>
 
-              <div className="mt-7 space-y-3 border-t border-blue-100/80 pt-5">
+              <div className="relative mt-auto space-y-3.5 border-t border-slate-100 pt-5 mt-6">
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href={getTelHref(settings)}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 shadow-soft hover:bg-blue-50"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-blue-200 bg-blue-50/70 px-3.5 py-1.5 text-xs font-semibold text-blue-700 shadow-soft transition hover:bg-blue-100/80"
                   >
                     <Phone className="h-3.5 w-3.5" /> {settings?.contactPhone || '+91 9660277327'}
                   </a>
@@ -516,7 +574,7 @@ export const HomePage: React.FC = () => {
                     href={getWhatsappCommunityHref(settings)}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-3.5 py-1.5 text-xs font-semibold text-white shadow-soft hover:bg-[#15803D]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#16A34A] px-3.5 py-1.5 text-xs font-semibold text-white shadow-soft transition hover:bg-[#15803D]"
                   >
                     <Users className="h-3.5 w-3.5" /> Join WhatsApp Channel
                   </a>

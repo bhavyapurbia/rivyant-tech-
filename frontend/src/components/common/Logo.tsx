@@ -28,7 +28,7 @@ export const Logo: React.FC<LogoProps> = ({
       <img
         src={customLogo || defaultIconLogo}
         alt={companyName}
-        className={`${iconDims} rounded-lg object-contain mix-blend-multiply select-none`}
+        className={`${iconDims} rounded-lg object-contain mix-blend-multiply select-none dark:mix-blend-normal dark:rounded-xl dark:bg-white/95 dark:p-0.5 dark:ring-1 dark:ring-white/20`}
       />
     );
   }
@@ -41,7 +41,7 @@ export const Logo: React.FC<LogoProps> = ({
         <img
           src={defaultFullLogo}
           alt={`${companyName} — ${tagline}`}
-          className={`${lockupHeight} w-auto object-contain mix-blend-multiply`}
+          className={`${lockupHeight} w-auto object-contain mix-blend-multiply dark:mix-blend-normal dark:rounded-xl dark:bg-white/95 dark:px-2 dark:py-1`}
         />
       </div>
     );
@@ -71,15 +71,15 @@ export const Logo: React.FC<LogoProps> = ({
       <img
         src={customLogo || defaultIconLogo}
         alt={`${companyName} logo`}
-        className={`${markDims} shrink-0 object-contain mix-blend-multiply`}
+        className={`${markDims} shrink-0 object-contain mix-blend-multiply dark:mix-blend-normal dark:rounded-xl dark:bg-white/95 dark:p-0.5 dark:ring-1 dark:ring-white/20`}
       />
       <div className="flex flex-col leading-none">
-        <span className={`${textSize} font-display font-extrabold tracking-tight text-[#0B1F3A]`}>
+        <span className={`${textSize} font-display font-extrabold tracking-tight text-[#0B1F3A] dark:text-white`}>
           {companyName}
         </span>
         {showTagline && (
           <span
-            className={`mt-0.5 ${taglineSize} font-semibold uppercase text-slate-500`}
+            className={`mt-0.5 ${taglineSize} font-semibold uppercase text-slate-500 dark:text-slate-400`}
           >
             {tagline}
           </span>

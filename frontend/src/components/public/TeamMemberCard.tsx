@@ -14,10 +14,11 @@ export const TeamMemberCard: React.FC<{ member: User; compact?: boolean }> = ({
 
   return (
     <article
-      className={`nx-card group flex h-full overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-card ${
+      className={`nx-card nx-card-interactive group relative flex h-full overflow-hidden transition duration-200 hover:-translate-y-1 hover:shadow-card ${
         compact ? 'flex-col' : 'flex-row items-stretch gap-3 p-3 sm:flex-col sm:gap-0 sm:p-0'
       }`}
     >
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#10B981]" />
       {/* Uniform Image Frame */}
       <div
         className={`relative shrink-0 overflow-hidden bg-slate-50 ${
@@ -33,7 +34,7 @@ export const TeamMemberCard: React.FC<{ member: User; compact?: boolean }> = ({
             className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.02]"
           />
         ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-blue-50 via-violet-50 to-emerald-50">
+          <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-blue-50 via-violet-50 to-emerald-50 dark:from-slate-800 dark:via-slate-900 dark:to-slate-800">
             <div
               className={`flex items-center justify-center rounded-full border-2 border-white bg-white font-bold text-[#2563EB] shadow-card ${
                 compact

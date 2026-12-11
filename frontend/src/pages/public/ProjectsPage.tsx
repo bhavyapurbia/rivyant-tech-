@@ -116,7 +116,7 @@ export const ProjectsPage: React.FC = () => {
                         className="h-full w-full object-cover object-top transition duration-300 group-hover:scale-[1.03]"
                       />
                     ) : (
-                      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-blue-50 via-violet-50 to-slate-50 p-2 text-center sm:p-6">
+                      <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-blue-50 via-violet-50 to-slate-50 p-2 text-center dark:from-slate-800 dark:via-slate-900 dark:to-slate-800 sm:p-6">
                         <span className="text-[9px] font-bold uppercase tracking-wider text-blue-600 sm:text-xs sm:tracking-widest">
                           {project.category}
                         </span>

@@ -84,7 +84,8 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="nx-card mt-6 flex flex-col items-start justify-between gap-4 border-blue-100 bg-gradient-to-r from-blue-50/70 via-white to-emerald-50/50 p-5 sm:mt-10 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+        <div className="nx-card relative mt-6 flex flex-col items-start justify-between gap-4 overflow-hidden border-slate-200/90 p-5 sm:mt-10 sm:flex-row sm:items-center sm:gap-6 sm:p-8">
+          <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#2563EB] via-[#7C3AED] to-[#10B981]" />
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900">Ready to collaborate with {companyName}?</h3>
             <p className="mt-1 text-sm text-slate-600">
